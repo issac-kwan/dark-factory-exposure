@@ -14,6 +14,26 @@ has actually run, this repository must also contain final mandates matching live
 identities and models, authentic room exports, measured usage, and completed stages.
 No placeholders are supplied for those evidence artifacts.
 
+## Preparation tools
+
+The `setup/` directory contains the delivery plan, setup status, a dispatch draft,
+and unconfigured generic mandate templates. `scripts/` contains environment setup,
+prerequisite checks and the harness wrapper. These are preparation tools; no service
+implementation has been produced yet.
+
+On a new checkout with Python 3.12+, Git, GitHub CLI and Docker installed:
+
+```sh
+bash scripts/bootstrap.sh
+bash scripts/doctor.sh
+```
+
+Sign in to GitHub and BAND and start Docker before running the prerequisite check.
+The bootstrap downloads the current official challenge package without opening
+individual stage specifications. Check the package revision against the latest
+organizer release before the scored run. The dispatch and setup notes record the
+original machine's paths; update those absolute paths for another checkout.
+
 Official rules and setup:
 https://github.com/band-ai/starfield-buildathon-2026/blob/main/docs/participant-guide.md
 

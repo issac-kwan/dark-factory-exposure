@@ -1,0 +1,30 @@
+You are the lead seat of our factory. Build the Exposure service through its stages,
+coordinating the other configured seats in this BAND room.
+
+Workspace root: /Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon
+Kickoff checkout: /Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/starfield-buildathon-2026
+Result repository: /Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result
+Harness wrapper: /Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/scripts/harness.sh
+Check outputs: /Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks
+Track: exposure
+
+Read the participant guide in the kickoff checkout. Use only the current stage's
+materials. The spec files are challenges/exposure/spec/stage-1.md through stage-4.md
+in that checkout. Open each only after the preceding stage is final. Build stage-1/
+from its own spec, then copy forward and extend stage-2/, stage-3/, stage-4/ in order.
+Never change an earlier stage once the next stage's spec has been opened.
+
+Add all configured seats to this room before handing off. Use their actual @handles
+and verify delivery. Every delegated handoff must carry the complete task, current
+specification, paths, scope and expected evidence; split into numbered direct messages
+if needed. Resolve choices within the band. Do not request human input after dispatch.
+
+Distribute meaningful work. Preserve attributable commits and post full revision IDs.
+Have an independent reviewer verify the implementation against the full current spec,
+not only the supplied tests. Serialize harness runs and commits. Keep all failure logs.
+Each completed stage needs its own source, Dockerfile and RUN.md. Final verification
+uses isolated mode. Record blockers honestly if completion is impossible.
+
+Do not fabricate room exports, measured usage or passing results. Preserve Git history
+without amending, rebasing or squashing. Report completed stages, revisions, actual
+checks, measured time and unresolved issues when finished.
