@@ -3,9 +3,12 @@
 ## Status
 
 Prepared 16 December 2026. This documents a proposed factory, not a completed run.
-No seat identities, provider access, runtime configuration or successful service build
-have yet been verified. No delivery time, token count, spend or review incident has
-been measured. Update this document from actual evidence before submission.
+Three distinct factory seats are configured through BAND's official CLI. See
+`setup/BAND-SETUP.md` for their handles and runtime configuration, and `mandates/`
+for their copied owner instructions. All three participated in the practice room's
+readiness exchange. No successful service build, delivery time, token count, spend
+or review incident has yet been measured. Update this document from actual evidence
+before submission.
 
 ## Proposed ownership
 
