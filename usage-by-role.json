@@ -1,0 +1,41 @@
+{
+  "coordinator": {
+    "session_id": "01a27f8c-3516-73a0-a44c-9c6ce48c072f",
+    "models": {
+      "gpt-6.1-sol": {
+        "input": 268662,
+        "cache_write": 0,
+        "cache_read": 24458772,
+        "output": 25789,
+        "first": "2026-12-16T15:50:36.497Z",
+        "last": "2026-12-16T16:36:17.702Z"
+      }
+    }
+  },
+  "implementer": {
+    "session_id": "01a27f8e-890f-7c10-8ec4-277a8f26f0d0",
+    "models": {
+      "gpt-6.1-sol": {
+        "input": 266242,
+        "cache_write": 0,
+        "cache_read": 17567608,
+        "output": 73505,
+        "first": "2026-12-16T15:53:08.299Z",
+        "last": "2026-12-16T16:33:42.109Z"
+      }
+    }
+  },
+  "reviewer": {
+    "session_id": "01a27f8e-e2df-7002-b7b4-08f583dd43d4",
+    "models": {
+      "gpt-6.1-sol": {
+        "input": 265256,
+        "cache_write": 0,
+        "cache_read": 17537000,
+        "output": 67742,
+        "first": "2026-12-16T15:53:30.072Z",
+        "last": "2026-12-16T16:37:35.837Z"
+      }
+    }
+  }
+}
