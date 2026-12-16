@@ -30,11 +30,20 @@ Reset and import replace the durable journal atomically in one transaction.
 All day and risk arithmetic uses Python integers; versions compare integer tuples.
 Scans alone replace installed packages. Open exposure start/deadline records persist
 while a deployment remains affected, including changes between affected versions.
-The planner scores each newer release by aggregate exposure weight closed minus
+The planner unions overlapping advisory ranges into released-version index
+intervals. Difference-array sweeps calculate target risk and current exposure
+closures; suffix maxima share best-target work across installed versions with
+the same exposure/overdue sets. Targets dominated by later releases affecting a
+subset of their advisories are removed before scoring. Scores are aggregate exposure weight closed minus
 the weight of newly introduced exposures. It selects one target per deployment and
 package, then ranks those candidates for the day's available slots. It fills slots
 whenever another eligible package upgrade can close an exposure, even at zero weight.
 Planning never mutates installed software.
+
+Summary reads share a lazily calculated exact snapshot. Successful mutations
+invalidate it, including same-day scan/change/exploit operations and day advancement;
+reset/import reconstruct it from the restored state. Concurrent reads therefore
+pay for one fleet traversal, then use the same consistent result.
 
 Export uses a versioned journal envelope with SHA-256 integrity and replay
 validation of every recorded response. Historical plans validate against the
@@ -47,3 +56,11 @@ The service is a single process with multiple HTTP workers; do not run multiple
 processes against the same database. The journal is not compacted, so recovery and
 state-transfer costs grow with request history. Development checks run with
 `python3 -m unittest discover -s . -p 'test_*.py' -v` from this directory.
+`python3 benchmark.py --single-package` measures the concentrated 3,000-release /
+600-advisory / 300-deployment regression, identical and distinct installed versions,
+varied exposure groups, cold planning and 50 synchronized summary reads.
+`python3 benchmark.py --transfer` measures a synthetic 180-day journal replay.
+`python3 benchmark.py --fragmented` and `python3 benchmark.py --incomparable`
+exercise ten-range advisories and non-dominated target sets respectively.
+These host checks supplement independent container verification; they do not establish
+resource-limited HTTP timings on their own.

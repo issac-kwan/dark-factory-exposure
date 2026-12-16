@@ -183,7 +183,8 @@ class State:
         self.deployments = {}
         self.releases = defaultdict(dict)
         self.release_order = defaultdict(list)
-        self.upgrade_options = defaultdict(dict)
+        self.release_intervals = {}
+        self.summary_cache = None
         self.advisories = {}
         self.by_package = defaultdict(list)
         self.exposures = defaultdict(dict)
@@ -297,15 +298,24 @@ class State:
         if route == "advisory":
             return {"advisory": self.advisory_json(self.advisories[identifier])}
         if route == "summary":
+            if self.summary_cache is not None:
+                return dict(self.summary_cache)
             count = overdue = exploited = risk = 0
+            bases = {aid: advisory["severity"] * (10 if advisory["exploited_day"] is not None else 1)
+                     for aid, advisory in self.advisories.items()}
+            exploited_ids = {aid for aid, advisory in self.advisories.items()
+                             if advisory["exploited_day"] is not None}
             for did, active in self.exposures.items():
+                criticality = self.deployments[did]["criticality"]
+                count += len(active)
                 for aid, (_, fix_by) in active.items():
-                    count += 1
-                    overdue += self.day > fix_by
-                    exploited += self.advisories[aid]["exploited_day"] is not None
-                    risk += self.weight(did, aid, self.day)
-            return {"day": self.day, "open_exposures": count, "overdue": overdue,
-                    "exploited_open": exploited, "risk": risk}
+                    late = self.day > fix_by
+                    overdue += late
+                    exploited += aid in exploited_ids
+                    risk += criticality * bases[aid] * (5 if late else 1)
+            self.summary_cache = {"day": self.day, "open_exposures": count, "overdue": overdue,
+                                  "exploited_open": exploited, "risk": risk}
+            return dict(self.summary_cache)
         require(set(query) <= {"deployment_id", "limit", "after"})
         require(all(len(v) == 1 for v in query.values()))
         did_filter = query.get("deployment_id", [None])[0]
@@ -340,51 +350,188 @@ class State:
         return {"exposures": results, "has_more": False}
 
     def plan(self, day, slots):
-        # Evaluate each deployment/package once. Aggregate all exposures closed by
-        # a target, subtract exposures it would introduce, then rank slot benefit.
+        # Shared interval sweeps avoid deployment x release x advisory scans.
         candidates = []
         if slots == 0:
             return []
+        package_profiles, group_suffixes = {}, {}
         for did, active in self.exposures.items():
             dep = self.deployments[did]
             if day % 7 not in dep["windows"] or not active:
                 continue
-            packages = {self.advisories[aid]["package"] for aid in active}
-            for package in sorted(packages):
+            package_active = defaultdict(list)
+            for aid in active:
+                package_active[self.advisories[aid]["package"]].append(aid)
+            for package, aids in package_active.items():
                 current = version(dep["packages"][package])
-                best = None
-                options = self.options(package, current)
-                weights = {aid: self.weight(did, aid, day) for aid in self.by_package[package] if aid in active}
-                for closed, introduced, target in options:
-                    closed_weight = sum(weights[aid] for aid in closed)
-                    introduced_weight = sum(self.weight(did, aid, day, day + deadline(self.advisories[aid]["severity"]))
-                                            for aid in introduced)
-                    score = (closed_weight - introduced_weight, closed_weight, len(closed), target)
-                    if best is None or score > best:
-                        best = score
+                versions, intervals, masks = self.index_intervals(package)
+                first = bisect.bisect_right(versions, current)
+                if first == len(versions):
+                    continue
+                if package not in package_profiles:
+                    bases = {aid: self.advisories[aid]["severity"] *
+                             (10 if self.advisories[aid]["exploited_day"] is not None and
+                              self.advisories[aid]["exploited_day"] <= day else 1)
+                             for aid in self.by_package[package]}
+                    baseline = [0] * (len(versions) + 1)
+                    for aid, spans in intervals.items():
+                        for start, end in spans:
+                            baseline[start] += bases[aid]
+                            baseline[end] -= bases[aid]
+                    for index in range(1, len(versions)):
+                        baseline[index] += baseline[index - 1]
+                    package_profiles[package] = bases, baseline
+                active_ids = tuple(sorted(aids))
+                overdue_ids = tuple(aid for aid in active_ids if day > active[aid][1])
+                group = package, active_ids, overdue_ids
+                if group not in group_suffixes:
+                    bases, baseline = package_profiles[package]
+                    group_suffixes[group] = self.target_suffixes(
+                        versions, intervals, masks, bases, baseline, active_ids, overdue_ids)
+                best = group_suffixes[group][first]
                 if best is not None:
+                    criticality = dep["criticality"]
+                    best = (best[0] * criticality, best[1] * criticality, best[2], best[3])
                     candidates.append((best, did, package))
         candidates.sort(key=lambda item: (-item[0][0], -item[0][1], -item[0][2], item[1], item[2]))
         return [{"deployment_id": did, "package": package,
                  "version": ".".join(map(str, score[3]))} for score, did, package in candidates[:slots]]
 
-    def options(self, package, current):
-        """Share version/range work across deployments, collapsing equal effects."""
-        cached = self.upgrade_options[package]
-        if current not in cached:
-            aids = self.by_package[package]
-            active = {aid for aid in aids if contains(self.advisories[aid], current)}
-            effects = {}
-            for target in self.release_order.get(package, ()):
-                if target <= current:
+    def index_intervals(self, package):
+        """Union each advisory's ranges on the numeric released-version axis."""
+        if package not in self.release_intervals:
+            versions = self.release_order.get(package, [])
+            intervals = self.merge_intervals(package, versions)
+            # A later target affecting a subset of another target's advisories
+            # closes at least as many current exposures, introduces no more risk,
+            # and wins version ties. The earlier target can never be selected.
+            toggles = [0] * (len(versions) + 1)
+            for bit, spans in enumerate(intervals.values()):
+                for start, end in spans:
+                    toggles[start] ^= 1 << bit
+                    toggles[end] ^= 1 << bit
+            masks, mask = [], 0
+            for index in range(len(versions)):
+                mask ^= toggles[index]
+                masks.append(mask)
+            retained, future_masks = [], []
+            future_by_size = defaultdict(set)
+            for index in range(len(versions) - 1, -1, -1):
+                mask = masks[index]
+                count = mask.bit_count()
+                # Equal-cardinality sets dominate only when identical. Compare
+                # subsets only against strictly smaller sets.
+                dominated = mask in future_by_size[count] or any(
+                    future & mask == future for size, values in future_by_size.items()
+                    if size < count for future in values)
+                if not dominated:
+                    retained.append(versions[index])
+                    future_masks.append(mask)
+                    future_by_size[count].add(mask)
+            if len(retained) < len(versions):
+                versions = list(reversed(retained))
+                masks = list(reversed(future_masks))
+                intervals = self.merge_intervals(package, versions)
+            self.release_intervals[package] = versions, intervals, masks
+        return self.release_intervals[package]
+
+    def merge_intervals(self, package, versions):
+        intervals = {}
+        for aid in self.by_package[package]:
+            spans = []
+            for start, end in self.advisories[aid]["bounds"]:
+                left = 0 if start is None else bisect.bisect_left(versions, start)
+                right = len(versions) if end is None else bisect.bisect_left(versions, end)
+                if left < right:
+                    spans.append((left, right))
+            merged = []
+            for left, right in sorted(spans):
+                if merged and left <= merged[-1][1]:
+                    merged[-1] = merged[-1][0], max(right, merged[-1][1])
+                else:
+                    merged.append((left, right))
+            intervals[aid] = merged
+        return intervals
+
+    @staticmethod
+    def target_suffixes(versions, intervals, masks, bases, baseline, active_ids, overdue_ids):
+        """Best eligible score from each release index onward, without criticality.
+
+        Existing overdue exposures keep their 5x multiplier. Newly introduced
+        exposures start today, so only their baseline risk contributes.
+        """
+        size = len(versions)
+        active_count = len(active_ids)
+        base_values = {bases[aid] for aid in active_ids}
+        if len(base_values) == 1:
+            # Equal-weight exposure sets need only exact integer population
+            # counts, avoiding interval updates for every member of the set.
+            active_set, late_set = set(active_ids), set(overdue_ids)
+            active_mask = late_mask = 0
+            for bit, aid in enumerate(intervals):
+                if aid in active_set:
+                    active_mask |= 1 << bit
+                if aid in late_set:
+                    late_mask |= 1 << bit
+            base = next(iter(base_values))
+            total = base * (active_count + 4 * len(overdue_ids))
+            suffix, best = [None] * (size + 1), None
+            for index in range(size - 1, -1, -1):
+                remaining_count = (masks[index] & active_mask).bit_count()
+                closed_count = active_count - remaining_count
+                if closed_count:
+                    late = 4 * base * (masks[index] & late_mask).bit_count()
+                    score = (total - baseline[index] - late,
+                             total - base * remaining_count - late, closed_count, versions[index])
+                    if best is None or score > best:
+                        best = score
+                suffix[index] = best
+            return suffix
+        active_diff, late_diff, count_diff = [0] * (size + 1), [0] * (size + 1), [0] * (size + 1)
+        total = sum(bases[aid] for aid in active_ids) + 4 * sum(bases[aid] for aid in overdue_ids)
+        for aid in active_ids:
+            for start, end in intervals[aid]:
+                active_diff[start] += bases[aid]
+                active_diff[end] -= bases[aid]
+                count_diff[start] += 1
+                count_diff[end] -= 1
+        for aid in overdue_ids:
+            for start, end in intervals[aid]:
+                late_diff[start] += 4 * bases[aid]
+                late_diff[end] -= 4 * bases[aid]
+        suffix = [None] * (size + 1)
+        remaining_weight = remaining_late = remaining_count = 0
+        best = None
+        # Sweep backward from the empty position after the final release, so
+        # prefix-risk evaluation and suffix maxima require only one traversal.
+        for index in range(size - 1, -1, -1):
+            remaining_weight -= active_diff[index + 1]
+            remaining_late -= late_diff[index + 1]
+            remaining_count -= count_diff[index + 1]
+            closed_count = active_count - remaining_count
+            if closed_count:
+                score = (total - baseline[index] - remaining_late,
+                         total - remaining_weight - remaining_late, closed_count, versions[index])
+                if best is None or score > best:
+                    best = score
+            suffix[index] = best
+        return suffix
+
+    def can_close(self, package, current, active_ids):
+        """Whether any newer released version closes any listed exposure."""
+        versions, intervals, _ = self.index_intervals(package)
+        first = bisect.bisect_right(versions, current)
+        for aid in active_ids:
+            index = first
+            for start, end in intervals[aid]:
+                if end <= index:
                     continue
-                affected = {aid for aid in aids if contains(self.advisories[aid], target)}
-                closed = tuple(sorted(active - affected))
-                introduced = tuple(sorted(affected - active))
-                if closed:
-                    effects[closed, introduced] = target
-            cached[current] = [(closed, introduced, target) for (closed, introduced), target in effects.items()]
-        return cached[current]
+                if start > index:
+                    break
+                index = end
+            if index < len(versions):
+                return True
+        return False
 
     def validate_saved_plan(self, body, plan):
         """Check journaled plan invariants without repeating historical scoring."""
@@ -416,10 +563,12 @@ class State:
                     continue
                 for package in {self.advisories[aid]["package"] for aid in active}:
                     if (did, package) not in used:
-                        require(not self.options(package, version(dep["packages"][package])))
+                        aids = (aid for aid in active if self.advisories[aid]["package"] == package)
+                        require(not self.can_close(package, version(dep["packages"][package]), aids))
 
     def apply(self, route, identifier, body, saved_plan=None):
         day = body["day"]
+        self.summary_cache = None
         if route == "releases":
             package, text = body["package"], body["version"]
             if text in self.releases.get(package, {}):
@@ -427,7 +576,7 @@ class State:
             release = dict(body)
             self.releases[package][text] = release
             bisect.insort(self.release_order[package], version(text))
-            self.upgrade_options.pop(package, None)
+            self.release_intervals.pop(package, None)
             return 201, {"release": release}
         if route == "advisories":
             aid = body["advisory_id"]
@@ -439,7 +588,7 @@ class State:
                                      version(r["fixed"]) if r["fixed"] is not None else None) for r in body["ranges"]]
             self.advisories[aid] = advisory
             self.by_package[body["package"]].append(aid)
-            self.upgrade_options.pop(body["package"], None)
+            self.release_intervals.pop(body["package"], None)
             for did in self.deployments:
                 self.refresh_exposures(did, day, (aid,))
             return 201, {"advisory": self.advisory_json(advisory)}

@@ -201,6 +201,31 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(self.call("GET", "/summary")[1]["day"], huge)
         self.assertTrue(all(exposure["overdue"] for exposure in self.exposures()))
 
+    def test_summary_cache_invalidates_on_same_day_and_day_advancement(self):
+        self.release("1.0.0")
+        self.release("2.0.0")
+        self.advisory()
+        self.assertEqual(self.call("GET", "/summary")[1]["risk"], 0)
+        self.scan("1.0.0")
+        self.assertEqual(self.call("GET", "/summary")[1]["risk"], 270)
+        self.post("/deployments/d1/changes", {"day": 0, "criticality": 5}, "ops", 200)
+        self.assertEqual(self.call("GET", "/summary")[1]["risk"], 450)
+        self.post("/advisories/A1/exploited", {"day": 0}, status=200)
+        self.assertEqual(self.call("GET", "/summary")[1]["risk"], 4500)
+        self.post("/plans", {"day": 8, "slots": 0}, "ops")
+        self.assertEqual(self.call("GET", "/summary")[1]["risk"], 22500)
+        self.scan("2.0.0", 8)
+        self.assertEqual(self.call("GET", "/summary")[1]["risk"], 0)
+        self.scan("1.0.0", 8)
+        self.assertEqual(self.call("GET", "/summary")[1]["risk"], 4500)
+        self.advisory("A2", fixed="2.0.0", severity=0, day=8)
+        self.assertEqual(self.call("GET", "/summary")[1]["open_exposures"], 2)
+        document = self.call("GET", "/_test/export")[1]
+        self.call("POST", "/_test/reset", RESET)
+        self.assertEqual(self.call("GET", "/summary")[1]["open_exposures"], 0)
+        self.assertEqual(self.call("POST", "/_test/import", document)[0], 204)
+        self.assertEqual(self.call("GET", "/summary")[1]["risk"], 4500)
+
 
 if __name__ == "__main__":
     unittest.main()
