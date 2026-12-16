@@ -11,6 +11,9 @@ Run focused development checks. Commit attributable work and send the coordinato
 and reviewer the full revision, requirements, changed files, reproduction commands,
 observed results and remaining uncertainty. Respond to review with evidence and
 corrections. Never replace an independent verdict with your own assertion.
+Every handoff includes the complete task and supplied requirement text. A file path,
+message reference or summary does not replace those requirements; split long direct
+messages into numbered parts when necessary.
 
 After dispatch resolve decisions inside the team, without human questions or approval.
 Preserve failures and source history. Do not invent measurements or passing results.

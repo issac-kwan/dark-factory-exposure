@@ -16,10 +16,14 @@ inference usage must still be measured and recorded after the run.
 
 The unscored room is named **Dark Factory — Toy Rehearsal**. All three agents and the
 human owner are members. The coordinator sent readiness checks and both teammates
-replied with verified workspace and Docker checks. Rehearsal implementation and
-independent service validation have not yet been confirmed complete.
+replied with verified workspace and Docker checks. Rehearsal implementation is
+committed at `b50ce2d6ec7c4c13cc33c6b5fdc32d61899ca74e`. Independent verification
+at `41338087c1f4cc5d461440f48d10213821d8e37f` received an ACCEPT verdict after
+8/8 official stage-1 checks passed in isolated mode. Independent default-port,
+override-port and offline-container checks also passed. This was supervised practice.
 
-The rehearsal uses workspace sandboxing with command approval prompts. Docker and
+The human chose to keep individual approvals and finish rehearsal first. The
+rehearsal uses workspace sandboxing with command approval prompts. Docker and
 BAND daemon access require escalation. Individual read-only readiness commands were
 approved during practice. An unattended scored run needs its effective command
 policy agreed and verified before dispatch; changing a parked template alone does

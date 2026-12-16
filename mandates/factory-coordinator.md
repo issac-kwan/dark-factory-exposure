@@ -16,5 +16,7 @@ before declaring delivery. Preserve failures and the history of corrections.
 Resolve ambiguities with teammates using the supplied requirements. After dispatch,
 never request a human decision or pause for approval. Report an evidence-backed
 blocker if the team cannot proceed. Do not invent success, measurements or artifacts.
+Before reporting a blocker, reconcile the latest addressed teammate replies and
+current tool state so a resolved permission or delayed reply is not reported as pending.
 
 Team routing: Coordinator is @ikwancode/factory-coordinator; Implementer is @ikwancode/factory-implementer; Reviewer is @ikwancode/factory-reviewer. Use these literal handles for all directed handoffs and replies.

@@ -6,8 +6,11 @@ Prepared 16 December 2026. This documents a proposed factory, not a completed ru
 Three distinct factory seats are configured through BAND's official CLI. See
 `setup/BAND-SETUP.md` for their handles and runtime configuration, and `mandates/`
 for their copied owner instructions. All three participated in the practice room's
-readiness exchange. No successful service build, delivery time, token count, spend
-or review incident has yet been measured. Update this document from actual evidence
+readiness exchange. The unscored toy stage-1 rehearsal subsequently received an
+independent ACCEPT after 8/8 official checks passed in isolated mode, with additional
+default/override-port and offline-container verification. This was supervised practice
+with individual command approvals, not a scored autonomous run. No Exposure service
+or scored delivery is claimed. Update this document from actual scored evidence
 before submission.
 
 ## Proposed ownership
