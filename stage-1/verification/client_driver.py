@@ -8,11 +8,11 @@ import time
 
 p=argparse.ArgumentParser()
 p.add_argument("--out",required=True)
-p.add_argument("--phase",choices=["default","scale","concentrated","distinct","inspect"],required=True)
+p.add_argument("--phase",choices=["default","scale","concentrated","distinct","mixed","adversarial","cache","inspect"],required=True)
 args=p.parse_args()
 root=pathlib.Path(args.out)
 meta=json.loads((root/"provenance.json").read_text())
-phase=root/args.phase;phase.mkdir(exist_ok=True)
+phase=root/(args.phase+"-"+str(time.time_ns()));phase.mkdir(exist_ok=False)
 commands=[]
 def run(argv,label):
     start=time.perf_counter()
@@ -20,7 +20,7 @@ def run(argv,label):
     (phase/(label+".log")).write_text(result.stdout)
     commands.append(dict(argv=argv,returncode=result.returncode,seconds=time.perf_counter()-start))
     (phase/"commands.json").write_text(json.dumps(commands,indent=2))
-    print(label,result.returncode,result.stdout[-5000:],flush=True)
+    print(label,result.returncode,result.stdout[-5000:] if label=="client" else result.stdout[-150:],flush=True)
     return result
 container=meta["container"]
 run(["docker","inspect",container],"container-inspect").check_returncode()
@@ -33,9 +33,12 @@ if args.phase!="inspect":
             "--url","http://"+meta["name"]+":18123","--out","/out"]
     if args.phase=="default":client += ["--strict-timing"]
     elif args.phase=="scale":client += ["--only","scale"]
-    else:
+    elif args.phase in ("concentrated","distinct"):
         client += ["--only","concentrated_scale"]
         if args.phase=="distinct":client += ["--distinct-currents"]
+    elif args.phase=="mixed":client += ["--only","concentrated_scale,mixed_refusal_summary"]
+    elif args.phase=="adversarial":client += ["--only","fragmented_scale,incomparable_scale"]
+    elif args.phase=="cache":client += ["--only","cache_invalidation,range_oracle","--strict-timing"]
     result=run(client,"client")
     run(["docker","stats","--no-stream",container],"stats")
     run(["docker","logs",container],"service")

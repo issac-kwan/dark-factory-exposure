@@ -1,0 +1,12 @@
+[
+  {
+    "case": "fragmented_scale",
+    "status": "PASS",
+    "seconds": 20.591200888000458
+  },
+  {
+    "case": "incomparable_scale",
+    "status": "PASS",
+    "seconds": 24.06188411399853
+  }
+]

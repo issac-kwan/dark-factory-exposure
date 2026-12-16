@@ -17,6 +17,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 
 RESET = {"teams": [{"team_id": "t1", "token": "team1"}, {"team_id": "t2", "token": "team2"}],
          "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": list(range(7))},
@@ -38,6 +39,7 @@ class Suite:
         self.out.mkdir(parents=True, exist_ok=True)
         self.lock = threading.Lock()
         self.counter = 0
+        self.key_namespace = uuid.uuid4().hex
         self.events = []
         self.results = []
 
@@ -49,7 +51,7 @@ class Suite:
         if token is not None:
             headers["Authorization"] = "Bearer " + token
         if key == "auto":
-            key = "review-" + str(seq)
+            key = "review-" + self.key_namespace + "-" + str(seq)
         if key is not None:
             headers["Idempotency-Key"] = key
         data = raw if raw is not None else (json.dumps(body, separators=(",", ":")).encode() if body is not None else None)
@@ -549,6 +551,133 @@ class Suite:
         (self.out/"concentrated-timing.json").write_text(json.dumps(report,indent=2))
         assert report["summary_max_seconds"]<1,report
         assert plan_seconds<1,report
+
+    def mixed_refusal_summary(self):
+        # Requires concentrated_scale to have seeded the existing disposable service.
+        expected=self.get("/summary")
+        assert expected["open_exposures"]==180000 and expected["day"]==0,expected
+        barrier=threading.Barrier(50)
+        start_seq=self.counter
+        def worker(i):
+            for round_number in range(6):
+                barrier.wait(timeout=10)
+                if i<25:
+                    self.post("/releases",dict(package="concentrated",version="0.0.0",day=0),expected=409,code="already_released")
+                else:assert self.get("/summary")==expected
+        with cf.ThreadPoolExecutor(max_workers=50) as pool:list(pool.map(worker,range(50)))
+        events=[e for e in self.events if e["seq"]>start_seq]
+        report=dict(requests=len(events),summary_requests=sum(e["path"]=="/summary" for e in events),max_seconds=max(e["seconds"] for e in events),over_one_second=sum(e["seconds"]>=1 for e in events))
+        (self.out/"mixed-timing.json").write_text(json.dumps(report,indent=2))
+        assert report["max_seconds"]<1,report
+
+    def fragmented_scale(self):
+        self.adversarial_scale("fragmented")
+
+    def incomparable_scale(self):
+        self.adversarial_scale("incomparable")
+
+    def adversarial_scale(self,shape):
+        reset=copy.deepcopy(RESET)
+        reset["deployments"]=[dict(deployment_id=f"d{i:03}",team_id="t1",criticality=5,windows=list(range(7))) for i in range(300)]
+        self.reset(reset)
+        for v in range(3000):self.release(f"{v}.0.0")
+        sets=[]
+        if shape=="fragmented":
+            for aid in range(600):
+                offset=aid%30
+                sets.append([dict(introduced=f"{block*300+offset}.0.0",fixed=f"{block*300+offset+150}.0.0") for block in range(10)])
+            currents=[i*10 for i in range(300)]
+        else:
+            # Decimal digit memberships give every release a unique four-member
+            # set. Split each digit's runs into <=10 ranges/advisory, preserving
+            # constant cardinality. Thus no different target set is a subset.
+            for place in [1,10,100,1000]:
+                for digit in range(10):
+                    runs=[dict(introduced=f"{start}.0.0",fixed=f"{min(3000,start+place)}.0.0") for start in range(digit*place,3000,place*10)]
+                    sets.extend(runs[i:i+10] for i in range(0,len(runs),10))
+            assert len(sets)==343,len(sets)
+            sets += [[dict(introduced=None,fixed=None)] for _ in range(600-len(sets))]
+            currents=list(range(300))
+        for i,ranges in enumerate(sets):self.advisory(f"A{i:03}",severity=100,ranges=ranges)
+        expected_exposures=0;eligible=set();active_by_dep={}
+        for i,current in enumerate(currents):
+            did=f"d{i:03}";text=f"{current}.0.0"
+            active=[r for r in sets if contains(text,r)]
+            expected_exposures+=len(active);active_by_dep[did]=active
+            if active:eligible.add(did)
+            self.scan([dict(package="p",version=text)],dep=did)
+        assert self.get("/summary")["open_exposures"]==expected_exposures
+        start=time.perf_counter()
+        upgrades=self.post("/plans",dict(day=0,slots=1000),token="ops",expected=201)["plan"]["upgrades"]
+        elapsed=time.perf_counter()-start
+        assert len(upgrades)==len(eligible) and {u["deployment_id"] for u in upgrades}==eligible
+        for u in upgrades:
+            current=currents[int(u["deployment_id"][1:])]
+            assert u["package"]=="p" and version(u["version"])[1:]==(0,0) and current<version(u["version"])[0]<3000
+            assert any(not contains(u["version"],r) for r in active_by_dep[u["deployment_id"]])
+        report=dict(shape=shape,releases=3000,advisories=600,deployments=300,open_exposures=expected_exposures,upgrades=len(upgrades),plan_seconds=elapsed)
+        (self.out/(shape+"-timing.json")).write_text(json.dumps(report,indent=2))
+        assert elapsed<1,report
+
+    def cache_invalidation(self):
+        self.reset();self.release(key="cache-release");self.release("2.0.0")
+        assert self.get("/summary")["risk"]==0
+        self.advisory();assert self.get("/summary")["open_exposures"]==0
+        self.scan([dict(package="p",version="1.0.0")])
+        assert self.get("/summary")["risk"]==270
+        self.post("/plans",dict(day=0,slots=1),token="ops",expected=201)
+        self.post("/deployments/d1/changes",dict(day=0,criticality=5),token="ops")
+        assert self.get("/summary")["risk"]==450
+        self.post("/advisories/A/exploited",dict(day=0))
+        assert self.get("/summary")["risk"]==4500
+        self.advisory("B",severity=40)
+        assert self.get("/summary")["risk"]==4700
+        self.release("3.0.0",day=8)
+        assert self.get("/summary")==dict(day=8,open_exposures=2,overdue=1,exploited_open=1,risk=22700)
+        self.post("/releases",dict(package="p",version="3.0.0",day=999),expected=409,code="already_released")
+        self.call("POST","/releases",dict(package="p",version="1.0.0",day=0),"feed",key="cache-release",expected=201)
+        assert self.get("/summary")["day"]==8 and self.get("/summary")["risk"]==22700
+        self.scan([],day=8);assert self.get("/summary")["risk"]==0
+        self.scan([dict(package="p",version="1.0.0")],day=8)
+        assert self.get("/summary")==dict(day=8,open_exposures=2,overdue=0,exploited_open=1,risk=4700)
+        exported=self.get("/_test/export",token=None)
+        self.reset();self.call("POST","/_test/import",exported,expected=204)
+        assert self.get("/summary")["risk"]==4700
+
+    def range_oracle(self):
+        rng=random.Random(88192)
+        for fixture in range(30):
+            self.reset()
+            vs=["0.0.0","1.0.0","1.9.0","1.10.0","2.0.0","9.0.0","10.0.0","999999999.0.0"]
+            for pkg in ["p","q"]:
+                for v in vs:self.release(v,package=pkg)
+            advs=[]
+            for number in range(12):
+                spans=[]
+                for _ in range(rng.randint(1,5)):
+                    lo,hi=sorted(rng.sample(range(len(vs)+2),2))
+                    spans.append(dict(introduced=None if lo==0 else vs[lo-1],fixed=None if hi==len(vs)+1 else vs[hi-1]))
+                a=dict(advisory_id=f"a{number}",package=rng.choice(["p","q"]),ranges=spans,severity=rng.choice([0,39,40,69,70,89,90,100]),likelihood=rng.randrange(1001),day=0)
+                self.post("/advisories",a,expected=201);advs.append(a)
+            for dep in ["d1","d2"]:self.scan([dict(package=p,version=rng.choice(vs[:-1])) for p in ["p","q"]],dep=dep)
+            for day in [0,8,91]:
+                deps={d:self.get("/deployments/"+d)["deployment"] for d in ["d1","d2"]}
+                slots=rng.choice([0,1,3,1000])
+                before=self.exposures()["exposures"]
+                upgrades=self.post("/plans",dict(day=day,slots=slots),token="ops",expected=201)["plan"]["upgrades"]
+                chosen=set()
+                for u in upgrades:
+                    pair=u["deployment_id"],u["package"]
+                    dep=deps[u["deployment_id"]];current={p["package"]:p["version"] for p in dep["packages"]}
+                    assert pair not in chosen and day%7 in dep["windows"] and u["version"] in vs and version(u["version"])>version(current[u["package"]]),u
+                    chosen.add(pair)
+                assert len(upgrades)<=slots
+                if len(upgrades)<slots:
+                    for e in before:
+                        if (e["deployment_id"],e["package"]) in chosen or day%7 not in deps[e["deployment_id"]]["windows"]:continue
+                        a=next(a for a in advs if a["advisory_id"]==e["advisory_id"])
+                        assert not any(version(v)>version(e["version"]) and not contains(v,a["ranges"]) for v in vs),(fixture,day,e,upgrades)
+                assert {d:self.get("/deployments/"+d)["deployment"] for d in deps}==deps
 
     def run(self):
         cases=["basic","severity_and_risk","strict_validation","reset_atomic","acl_precedence","acl_matrix","retries_tokens","transfer","huge_days","pagination_ranges","refusal_replay","path_refusal_replay","transfer_plan_corruption","stored_plan_boundaries","concurrent","concurrent_scans","planning_oracle"]

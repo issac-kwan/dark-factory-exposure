@@ -1,3 +1,5 @@
+> Current status: Stage 1 is implemented and passes the official isolated harness (8/8) and supplementary checks. See [Stage 1 result](STAGE-1-RESULT.md). Authentic room export is still missing; this was supervised development. Earlier preparation status below is historical.
+
 # Factory design and setup status
 
 ## Status

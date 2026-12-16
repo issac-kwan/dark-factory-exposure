@@ -1,0 +1,12 @@
+[
+  {
+    "case": "cache_invalidation",
+    "status": "PASS",
+    "seconds": 0.19262064899885445
+  },
+  {
+    "case": "range_oracle",
+    "status": "PASS",
+    "seconds": 6.571312140000373
+  }
+]
