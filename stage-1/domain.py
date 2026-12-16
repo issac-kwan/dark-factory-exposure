@@ -407,8 +407,8 @@ class State:
             require(upgrade["version"] in self.releases.get(package, {}))
             target = version(upgrade["version"])
             require(target > version(dep["packages"][package]))
-            require(any(self.advisories[aid]["package"] == package and not contains(self.advisories[aid], target)
-                        for aid in self.exposures[did]))
+            require(any(aid in self.exposures[did] and not contains(self.advisories[aid], target)
+                        for aid in self.by_package.get(package, ())))
         if len(used) < body["slots"]:
             for did, active in self.exposures.items():
                 dep = self.deployments[did]
