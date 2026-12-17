@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "abrupt_cycles": 1,
+  "recovery_to_health_seconds": [
+    4.9284217249951325
+  ]
+}

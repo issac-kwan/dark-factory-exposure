@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "case": "concentrated_scale",
+      "status": "PASS",
+      "seconds": 19.349268147998373
+    },
+    {
+      "case": "mixed_refusal_summary",
+      "status": "PASS",
+      "seconds": 5.133800067000266
+    }
+  ],
+  "requests": 4254,
+  "max_seconds": 0.8834366929986572,
+  "over_one_second": 0,
+  "source_sha256": "394f8cac28d2e05f97a913b80acc3bb2c5fd46c313ec1ce6b86fa08fc40364bc"
+}

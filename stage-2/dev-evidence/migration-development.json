@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source": "real HTTP export from frozen stage-1/service.py using python -B",
+  "stage1_tree": "932512dce85c50be7020f46356601fa6049935f9",
+  "export_sha256": "5b8c4c69f49157f2feac18bcfc536f17d44dbfd03fc79a5ed5fac86fafba488b",
+  "export_bytes": 4142,
+  "completed_records": 12,
+  "status_counts": {
+    "201": 4,
+    "409": 1,
+    "200": 5,
+    "404": 1,
+    "403": 1
+  },
+  "caller_classes": [
+    "role",
+    "team"
+  ],
+  "checked": "every original completed response; old tokens; continuation; Stage2 re-export/import/restart",
+  "tokens": "synthetic local test tokens only"
+}

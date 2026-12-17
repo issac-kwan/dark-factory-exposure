@@ -1,0 +1,35 @@
+[
+  {
+    "argv": [
+      "docker",
+      "stats",
+      "--no-stream",
+      "b450f714d533bd5666be731da37e3c4a1db3e4d383831af3ec2701bb822e6711"
+    ],
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "logs",
+      "b450f714d533bd5666be731da37e3c4a1db3e4d383831af3ec2701bb822e6711"
+    ],
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "stop",
+      "b450f714d533bd5666be731da37e3c4a1db3e4d383831af3ec2701bb822e6711"
+    ],
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "b450f714d533bd5666be731da37e3c4a1db3e4d383831af3ec2701bb822e6711"
+    ],
+    "returncode": 0
+  }
+]

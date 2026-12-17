@@ -1,0 +1,9 @@
+{
+  "summary_requests": 50,
+  "summary_max_seconds": 0.08194424799876288,
+  "plan_seconds": 0.12317665899900021,
+  "open_exposures": 180000,
+  "releases_one_package": 3000,
+  "advisories_one_package": 600,
+  "distinct_current_versions": false
+}

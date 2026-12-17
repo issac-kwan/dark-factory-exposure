@@ -1,0 +1,9 @@
+{
+  "shape": "incomparable",
+  "releases": 3000,
+  "advisories": 600,
+  "deployments": 300,
+  "open_exposures": 78300,
+  "upgrades": 300,
+  "plan_seconds": 0.8490598969983694
+}

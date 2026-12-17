@@ -1,0 +1,10 @@
+{
+  "revision": "9407da89c836207a9ab4e726ab05df656e66645a",
+  "tag": "exposure-review:9407da8",
+  "image_id": "sha256:e7fde7439dd591caf831ef44c859751e21b174aff28a5ec5c0636aaa020b20a7",
+  "container": "b450f714d533bd5666be731da37e3c4a1db3e4d383831af3ec2701bb822e6711",
+  "name": "exposure-review-9407da8-1797437269468991000",
+  "network": "36bee39c254f02aa8d0f10e04828652a4e279d71ed863af5538ba57c73162946",
+  "url": "http://127.0.0.1:18081",
+  "build_context": "/private/var/folders/x6/vhwdgp2s77l1gr657djqljph0000gn/T/exposure-9407da8-build-e54as7mk/stage-1"
+}

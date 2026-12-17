@@ -1,0 +1,83 @@
+{
+  "results": [
+    {
+      "case": "basic",
+      "status": "PASS",
+      "seconds": 0.16079189000083716
+    },
+    {
+      "case": "severity_and_risk",
+      "status": "PASS",
+      "seconds": 0.12117095700159553
+    },
+    {
+      "case": "strict_validation",
+      "status": "PASS",
+      "seconds": 0.32691208199685207
+    },
+    {
+      "case": "reset_atomic",
+      "status": "PASS",
+      "seconds": 0.12302997399820015
+    },
+    {
+      "case": "acl_precedence",
+      "status": "PASS",
+      "seconds": 0.11453336799968383
+    },
+    {
+      "case": "retries_tokens",
+      "status": "PASS",
+      "seconds": 0.1803025240005809
+    },
+    {
+      "case": "transfer",
+      "status": "PASS",
+      "seconds": 0.18798692700147512
+    },
+    {
+      "case": "huge_days",
+      "status": "PASS",
+      "seconds": 0.03898389700043481
+    },
+    {
+      "case": "pagination_ranges",
+      "status": "PASS",
+      "seconds": 0.17079387499688892
+    },
+    {
+      "case": "refusal_replay",
+      "status": "PASS",
+      "seconds": 0.11460888399960822
+    },
+    {
+      "case": "path_refusal_replay",
+      "status": "PASS",
+      "seconds": 0.027278857000055723
+    },
+    {
+      "case": "transfer_plan_corruption",
+      "status": "PASS",
+      "seconds": 0.20406634800019674
+    },
+    {
+      "case": "stored_plan_boundaries",
+      "status": "PASS",
+      "seconds": 0.25285966400042525
+    },
+    {
+      "case": "concurrent",
+      "status": "PASS",
+      "seconds": 0.6752355390017328
+    },
+    {
+      "case": "planning_oracle",
+      "status": "PASS",
+      "seconds": 1.8007824140004232
+    }
+  ],
+  "requests": 757,
+  "max_seconds": 0.08643161500003771,
+  "over_one_second": 0,
+  "source_sha256": "3b4e8b5bd006e904b6968b1e85049d8f20c52a98e1e579507ad5d8f41efc945d"
+}
