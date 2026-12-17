@@ -1,0 +1,68 @@
+[
+  {
+    "seed": 1701,
+    "days": 90,
+    "runs": {
+      "starting": {
+        "loss": 70978768,
+        "days": 90,
+        "calls": 5146,
+        "slowest_seconds": 0.1799441850016592,
+        "audit": "PASS"
+      },
+      "current": {
+        "loss": 40610977,
+        "days": 90,
+        "calls": 5030,
+        "slowest_seconds": 0.16904402699583443,
+        "audit": "PASS"
+      }
+    },
+    "loss_reduction_percent": 42.78433094245874,
+    "sample_score": 42.8
+  },
+  {
+    "seed": 2903,
+    "days": 90,
+    "runs": {
+      "starting": {
+        "loss": 42587950,
+        "days": 90,
+        "calls": 4932,
+        "slowest_seconds": 0.06262467600026866,
+        "audit": "PASS"
+      },
+      "current": {
+        "loss": 22636803,
+        "days": 90,
+        "calls": 4871,
+        "slowest_seconds": 0.09419528199941851,
+        "audit": "PASS"
+      }
+    },
+    "loss_reduction_percent": 46.84692970664237,
+    "sample_score": 46.8
+  },
+  {
+    "seed": 4517,
+    "days": 90,
+    "runs": {
+      "starting": {
+        "loss": 61764380,
+        "days": 90,
+        "calls": 5172,
+        "slowest_seconds": 0.07133648400485981,
+        "audit": "PASS"
+      },
+      "current": {
+        "loss": 30862173,
+        "days": 90,
+        "calls": 5068,
+        "slowest_seconds": 0.07680542099842569,
+        "audit": "PASS"
+      }
+    },
+    "loss_reduction_percent": 50.032408647184674,
+    "sample_score": 50.0
+  }
+]
