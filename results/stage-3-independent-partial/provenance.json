@@ -1,0 +1,10 @@
+{
+  "revision": "80b2f61d397d33a7f681e836e5ade244adba88fd",
+  "image": "sha256:2a10da1f202c923ea32282fd504e855ddbf3c2a8afc8bcc1eba3310f9c75dc7d",
+  "name": "exposure-stage3-review-1797621636245888000",
+  "network": "3c7a500603280aed8e7c2c6c8cc9d81a7ab1e4a48a73f9ab303c877eed1848e3",
+  "container": "c3523418aa6a92979711a82e65fa6543c48791fd9d0eca22446e02e99f2658d2",
+  "context": "/var/folders/x6/vhwdgp2s77l1gr657djqljph0000gn/T/stage3-exact-wzrududn",
+  "frozen_stage1_tree": "932512dce85c50be7020f46356601fa6049935f9",
+  "startup_seconds": 1.8209181030106265
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "request": {
+      "ecosystem": "wren",
+      "package": "p",
+      "version": "1.0.0",
+      "day": 0
+    },
+    "response": {
+      "release": {
+        "day": 0,
+        "ecosystem": "wren",
+        "package": "p",
+        "version": "1.0.0"
+      }
+    },
+    "conforms": false
+  },
+  {
+    "request": {
+      "ecosystem": "wren",
+      "package": "p",
+      "version": "2.0.0",
+      "day": 0,
+      "requires": []
+    },
+    "response": {
+      "release": {
+        "day": 0,
+        "ecosystem": "wren",
+        "package": "p",
+        "requires": [],
+        "version": "2.0.0"
+      }
+    },
+    "conforms": true
+  },
+  {
+    "request": {
+      "ecosystem": "wren",
+      "package": "p",
+      "version": "3.0.0",
+      "day": 0,
+      "requires": [
+        {
+          "package": "other",
+          "range": {
+            "introduced": null,
+            "fixed": null
+          }
+        }
+      ]
+    },
+    "response": {
+      "release": {
+        "day": 0,
+        "ecosystem": "wren",
+        "package": "p",
+        "requires": [
+          {
+            "package": "other",
+            "range": {
+              "fixed": null,
+              "introduced": null
+            }
+          }
+        ],
+        "version": "3.0.0"
+      }
+    },
+    "conforms": true
+  }
+]
