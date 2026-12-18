@@ -158,17 +158,20 @@ class State(legacy.State):
     def frozen(self, did, day):
         return any(start <= day <= end for start, end in self.freezes.get(did, ()))
 
-    def eligible(self, day):
+    def eligible(self, day, excluded=()):
         for did, active in self.exposures.items():
             dep = self.deployments[did]
             if day % 7 not in dep["windows"] or self.frozen(did, day):
                 continue
-            packages = defaultdict(list)
-            for aid in active:
-                advisory = self.advisories[aid]
-                packages[advisory["ecosystem"], advisory["package"]].append(aid)
-            for key, aids in packages.items():
-                yield did, key, tuple(sorted(aids))
+            # Saved-plan underfill checks need only unselected pairs. Gather
+            # their active advisories through the package index rather than
+            # regrouping every exposure, including already selected packages.
+            for key in dep["packages"]:
+                if (did, key) in excluded:
+                    continue
+                aids = tuple(sorted(aid for aid in self.by_package.get(key, ()) if aid in active))
+                if aids:
+                    yield did, key, aids
 
     def plan(self, day, slots):
         if slots == 0:
@@ -257,7 +260,7 @@ class State(legacy.State):
             slot_groups.add((key, target, did if key[0] == "plain" else ""))
         require(len(slot_groups) <= body["slots"])
         if len(slot_groups) < body["slots"]:
-            for did, key, aids in self.eligible(body["day"]):
+            for did, key, aids in self.eligible(body["day"], done):
                 if (did, key) not in done:
                     current = version(key[0], self.deployments[did]["packages"][key])
                     require(not self.can_close(key, current, aids))

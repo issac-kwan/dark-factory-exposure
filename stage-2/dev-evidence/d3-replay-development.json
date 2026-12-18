@@ -1,0 +1,17 @@
+{
+  "export": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3277cd0-20261217-1455/distributed/large-export.json",
+  "bytes": 8468428,
+  "sha256": "26cf416029a0d27cada85eaafd84be2406360ff9bd8c6b34f50e81474d8bdee2",
+  "records_retried": 4080,
+  "import_seconds": 5.1606068660039455,
+  "restart_seconds": 4.448607233993243,
+  "summary": {
+    "day": 179,
+    "exploited_open": 0,
+    "open_exposures": 180000,
+    "overdue": 180000,
+    "risk": 450000000
+  },
+  "exact_export_plans_exposures_retries": true,
+  "scope": "host Store, durable SQLite; not constrained Docker HTTP"
+}
