@@ -1,0 +1,11 @@
+# Correction scope and evidence reuse
+
+Reviewed complete supplied Stage1+2 specifications, current design/matrix, owner18Dec continuation, implementer four-part corrected handoff and coordinator three-part review grant. Exact service8c9363e0e3201ac95c2a88d45fd08c066f1f0710; baseline d3277cd032b7e60135499e2b8c2662e3081740cc with complete independent evidence335754921e5c0e1425c61c5fcef73327be4acfe4. No later-stage materials read.
+
+Only production change is domain.py eligible(day,excluded) and its saved-plan underfill call. The new iteration intersects each installed ecosystem/package's by_package advisory index with that deployment's actual open advisory IDs. Publication and legacy conversion populate the same index, and scan refresh removes exposures for removed packages. Each excluded item is the exact selected deployment/package pair. Excluding these before grouping preserves the existing underfill check, which already skipped them afterward. Upgrade, semantic target, release spelling, unique-pair/slot, window/freeze, checksum, original-response, caller/key/body/path and atomic-import checks remain active.
+
+plan() also uses eligible(), so the prepared live planner oracle, shared/yank and freeze-boundary groups are affected and will be rerun. Semantic corruption checks additionally require valid positive imports then reject omitted eligible pairs, duplicate pairs and illegal saved targets with atomic state preservation. Runtime timing must be measured independently; host profiling/timing alone cannot establish it.
+
+Git comparison establishes no changes to service.py, versions.py, legacy_domain.py, Dockerfile, dashboard or frozenStage1. The baseline complete API grammar/precedence/access/version/text, browser DOM/screenshot/error/offline, concurrency and prior constraints evidence remains valid for these unchanged paths. New image provenance/no-outbound and relevant affected transfer/planner/legacy/recovery observations supplement it. Full specification coverage is the combined matrix, not a claim of a newly repeated complete suite.
+
+The original D3 REJECT and15.1111-second failure remain unmodified. All new outputs use separate directories. Reviewer writes are restricted to stage-2/verification/stage2-d3-review/; production/root/Stage1 remain frozen. Coordinator owns official cumulative isolated harness and final freeze.

@@ -1,0 +1,177 @@
+[
+  {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--cpus",
+      "2",
+      "--memory",
+      "3g",
+      "--network",
+      "ca9a9025700092d66b4fd62dd252bc8d22bcbb8065219ff9ec23c42eb670578c",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result/stage-2/verification/stage2-d3-review:/verification:ro",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-corruption:/out",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3277cd0-20261217-1455/distributed/large-export.json:/fixtures/large-export.json:ro",
+      "sha256:f491822d11eaa8a3d2b30cca1454ca643312c23b997d945e1395c8a3b5aea6b4",
+      "python",
+      "/verification/transfer_probe.py",
+      "--url",
+      "http://exposure-stage2-d3-review-1797593364825207000:18123",
+      "--out",
+      "/out",
+      "--action",
+      "corruption"
+    ],
+    "returncode": 0,
+    "seconds": 2.5031904829957057
+  },
+  {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--cpus",
+      "2",
+      "--memory",
+      "3g",
+      "--network",
+      "ca9a9025700092d66b4fd62dd252bc8d22bcbb8065219ff9ec23c42eb670578c",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result/stage-2/verification/stage2-d3-review:/verification:ro",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-planner:/out",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3277cd0-20261217-1455/distributed/large-export.json:/fixtures/large-export.json:ro",
+      "sha256:f491822d11eaa8a3d2b30cca1454ca643312c23b997d945e1395c8a3b5aea6b4",
+      "python",
+      "/verification/api_checks.py",
+      "--url",
+      "http://exposure-stage2-d3-review-1797593364825207000:18123",
+      "--out",
+      "/out",
+      "--strict-timing",
+      "--only",
+      "planner_oracle,sharing_freezes_yanks,freeze_boundaries,transfer_corruption"
+    ],
+    "returncode": 0,
+    "seconds": 6.508523465003236
+  },
+  {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--cpus",
+      "2",
+      "--memory",
+      "3g",
+      "--network",
+      "ca9a9025700092d66b4fd62dd252bc8d22bcbb8065219ff9ec23c42eb670578c",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result/stage-2/verification/stage2-d3-review:/verification:ro",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/legacy:/out",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3277cd0-20261217-1455/distributed/large-export.json:/fixtures/large-export.json:ro",
+      "sha256:f491822d11eaa8a3d2b30cca1454ca643312c23b997d945e1395c8a3b5aea6b4",
+      "python",
+      "/verification/migration_probe.py",
+      "--url",
+      "http://exposure-stage2-d3-review-1797593364825207000:18123",
+      "--out",
+      "/out",
+      "--legacy",
+      "/verification/genuine-stage1-refusals.json",
+      "--action",
+      "seed"
+    ],
+    "returncode": 0,
+    "seconds": 1.5439204900030745
+  },
+  {
+    "argv": [
+      "docker",
+      "kill",
+      "--signal=KILL",
+      "66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab"
+    ],
+    "returncode": 0,
+    "seconds": 0.22955258999718353
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab"
+    ],
+    "returncode": 0,
+    "seconds": 0.36174148399732076
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab",
+      "python",
+      "-c",
+      "import time,urllib.request; end=time.monotonic()+60\nwhile True:\n try:\n  assert urllib.request.urlopen('http://127.0.0.1:18123/health',timeout=1).status==200; break\n except Exception:\n  if time.monotonic()>end: raise\n  time.sleep(.05)"
+    ],
+    "returncode": 0,
+    "seconds": 0.2910892090003472
+  },
+  {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--cpus",
+      "2",
+      "--memory",
+      "3g",
+      "--network",
+      "ca9a9025700092d66b4fd62dd252bc8d22bcbb8065219ff9ec23c42eb670578c",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result/stage-2/verification/stage2-d3-review:/verification:ro",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/legacy:/out",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3277cd0-20261217-1455/distributed/large-export.json:/fixtures/large-export.json:ro",
+      "sha256:f491822d11eaa8a3d2b30cca1454ca643312c23b997d945e1395c8a3b5aea6b4",
+      "python",
+      "/verification/migration_probe.py",
+      "--url",
+      "http://exposure-stage2-d3-review-1797593364825207000:18123",
+      "--out",
+      "/out",
+      "--legacy",
+      "/verification/genuine-stage1-refusals.json",
+      "--action",
+      "check"
+    ],
+    "returncode": 0,
+    "seconds": 1.3664395989908371
+  },
+  {
+    "argv": [
+      "docker",
+      "stats",
+      "--no-stream",
+      "66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab"
+    ],
+    "returncode": 0,
+    "seconds": 1.071486344008008
+  },
+  {
+    "argv": [
+      "docker",
+      "logs",
+      "66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab"
+    ],
+    "returncode": 0,
+    "seconds": 0.04735093998897355
+  }
+]

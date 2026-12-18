@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "scope": "scratch syntax and offline mutation isolation only",
+  "compiled": 7,
+  "mutations": 2
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "file": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-corruption/http.jsonl",
+    "requests": 149,
+    "ordinary_max_seconds": 0.013927870022598654,
+    "import_max_seconds": 0.007962751988088712,
+    "reset_max_seconds": 0.1624535390001256,
+    "ordinary_over_budget": 0
+  },
+  {
+    "file": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-planner/http.jsonl",
+    "requests": 1194,
+    "ordinary_max_seconds": 0.011099229013780132,
+    "import_max_seconds": 0.003417504980461672,
+    "reset_max_seconds": 0.04279149501235224,
+    "ordinary_over_budget": 0
+  },
+  {
+    "file": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/legacy/http.jsonl",
+    "requests": 52,
+    "ordinary_max_seconds": 0.03393219999270514,
+    "import_max_seconds": 0.006016848026774824,
+    "reset_max_seconds": 0.035139869985869154,
+    "ordinary_over_budget": 0
+  },
+  {
+    "file": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-fresh/http.jsonl",
+    "requests": 188,
+    "ordinary_max_seconds": 0.3374789019871969,
+    "import_max_seconds": 5.543212507007411,
+    "reset_max_seconds": 0,
+    "ordinary_over_budget": 0
+  },
+  {
+    "file": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-import/http.jsonl",
+    "requests": 4385,
+    "ordinary_max_seconds": 0.32650855599786155,
+    "import_max_seconds": 5.4421719389793,
+    "reset_max_seconds": 0,
+    "ordinary_over_budget": 0
+  },
+  {
+    "file": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-restart-check/http.jsonl",
+    "requests": 187,
+    "ordinary_max_seconds": 0.3689133430016227,
+    "import_max_seconds": 0,
+    "reset_max_seconds": 0,
+    "ordinary_over_budget": 0
+  }
+]
