@@ -1,0 +1,80 @@
+"""Serialized reviewer-owned exact-image D3 checks. Never stops unrelated containers."""
+import argparse
+import hashlib
+import io
+import json
+import pathlib
+import subprocess
+import tarfile
+import tempfile
+import time
+
+p = argparse.ArgumentParser()
+p.add_argument("--phase", choices=["build", "browser", "stop"], required=True)
+p.add_argument("--out", required=True)
+a = p.parse_args()
+revision = "957e705789d3d3dc850c85ff7bfd3eec0bb051cf"
+code = pathlib.Path(__file__).resolve().parent
+repo = code.parents[2]
+root = pathlib.Path(a.out)
+root.mkdir(parents=True, exist_ok=True)
+out = root / a.phase
+assert not out.exists(), "Preserve existing output; use a new unique directory"
+out.mkdir()
+commands = []
+
+def run(argv, label, required=True):
+    start = time.perf_counter()
+    r = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    (out / (label + ".log")).write_text(r.stdout)
+    commands.append(dict(argv=argv, returncode=r.returncode, seconds=time.perf_counter() - start))
+    (out / "commands.json").write_text(json.dumps(commands, indent=2))
+    print(label, r.returncode, r.stdout[-2000:] if label.startswith("client") else r.stdout[-150:], flush=True)
+    if required:
+        r.check_returncode()
+    return r
+
+def ready(container, label):
+    start = time.perf_counter()
+    run(["docker", "exec", container, "python", "-c", "import time,urllib.request; end=time.monotonic()+60\nwhile True:\n try:\n  assert urllib.request.urlopen('http://127.0.0.1:18123/health',timeout=1).status==200; break\n except Exception:\n  if time.monotonic()>end: raise\n  time.sleep(.05)"], label)
+    return time.perf_counter() - start
+
+if a.phase == "build":
+    assert run(["git", "-C", str(repo), "rev-parse", "HEAD"], "head").stdout.strip() == revision
+    tree = run(["git", "-C", str(repo), "rev-parse", revision + ":stage-1"], "stage1-tree").stdout.strip()
+    assert tree == "932512dce85c50be7020f46356601fa6049935f9"
+    context = pathlib.Path(tempfile.mkdtemp(prefix="stage2-d4-exact-"))
+    archive = subprocess.check_output(["git", "-C", str(repo), "archive", revision, "stage-2"])
+    tarfile.open(fileobj=io.BytesIO(archive)).extractall(context, filter="data")
+    name = "exposure-stage2-d4-review-" + str(time.time_ns())
+    tag = "exposure-stage2-d4-review:" + revision[:8]
+    run(["docker", "version"], "docker-version")
+    run(["docker", "build", "--progress=plain", "-t", tag, str(context / "stage-2")], "image-build")
+    image = json.loads(run(["docker", "image", "inspect", tag], "image-inspect").stdout)[0]["Id"]
+    network = run(["docker", "network", "create", "--internal", "--label", "exposure.review=" + revision, name], "network-create").stdout.strip()
+    start = time.perf_counter()
+    container = run(["docker", "run", "-d", "--name", name, "--cpus", "2", "--memory", "3g", "--network", network, "-e", "PORT=18123", image], "service-start").stdout.strip()
+    meta = dict(revision=revision, image=image, name=name, network=network, container=container, context=str(context), frozen_stage1_tree=tree)
+    (root / "provenance.json").write_text(json.dumps(meta, indent=2))
+    ready(container, "ready")
+    meta["startup_seconds"] = time.perf_counter() - start
+    (root / "provenance.json").write_text(json.dumps(meta, indent=2))
+    run(["docker", "inspect", container], "container-inspect")
+    run(["docker", "network", "inspect", network], "network-inspect")
+    run(["docker", "exec", container, "python", "-c", "import socket;s=socket.socket();s.settimeout(1);r=s.connect_ex(('1.1.1.1',443));print(r);assert r!=0"], "outbound-blocked")
+    raise SystemExit(0)
+
+meta = json.loads((root / "provenance.json").read_text())
+assert meta["revision"] == revision
+
+exitcode = 0
+if a.phase == "browser":
+    image = json.loads(run(["docker", "image", "inspect", "exposure-review-browser:playwright-1.63.0"], "browser-image-inspect").stdout)[0]["Id"]
+    exitcode = run(["docker", "run", "--rm", "--cpus", "2", "--memory", "3g", "--network", meta["network"], "-v", str(code) + ":/verification:ro", "-v", str(out) + ":/out", image, "python", "/verification/rendered_checks.py", "--url", "http://" + meta["name"] + ":18123", "--out", "/out"], "client-browser", required=False).returncode
+    run(["docker", "stats", "--no-stream", meta["container"]], "stats", required=False)
+elif a.phase == "stop":
+    run(["docker", "stop", meta["container"]], "stop")
+    run(["docker", "inspect", meta["container"]], "final-inspect")
+run(["docker", "logs", meta["container"]], "service-log", required=False)
+(out / "phase-result.json").write_text(json.dumps(dict(phase=a.phase, returncode=exitcode)))
+raise SystemExit(exitcode)

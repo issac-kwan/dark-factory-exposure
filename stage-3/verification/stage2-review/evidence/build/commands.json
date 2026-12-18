@@ -1,0 +1,134 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "seconds": 0.015336159995058551
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result",
+      "rev-parse",
+      "HEAD:stage-1"
+    ],
+    "returncode": 0,
+    "seconds": 0.015808770003786776
+  },
+  {
+    "argv": [
+      "docker",
+      "version"
+    ],
+    "returncode": 0,
+    "seconds": 0.056848077998438384
+  },
+  {
+    "argv": [
+      "docker",
+      "build",
+      "--progress=plain",
+      "-t",
+      "exposure-stage2-review:d3277cd0",
+      "/var/folders/x6/vhwdgp2s77l1gr657djqljph0000gn/T/stage2-exact-review-9k4tpkdl/stage-2"
+    ],
+    "returncode": 0,
+    "seconds": 4.1170599879988
+  },
+  {
+    "argv": [
+      "docker",
+      "image",
+      "inspect",
+      "exposure-stage2-review:d3277cd0"
+    ],
+    "returncode": 0,
+    "seconds": 0.10156504600308836
+  },
+  {
+    "argv": [
+      "docker",
+      "network",
+      "create",
+      "--internal",
+      "--label",
+      "exposure.review=d3277cd032b7e60135499e2b8c2662e3081740cc",
+      "exposure-stage2-review-1797519242789980000"
+    ],
+    "returncode": 0,
+    "seconds": 0.083117107002181
+  },
+  {
+    "argv": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "exposure-stage2-review-1797519242789980000",
+      "--label",
+      "exposure.review=d3277cd032b7e60135499e2b8c2662e3081740cc",
+      "--cpus",
+      "2",
+      "--memory",
+      "3g",
+      "--network",
+      "77605a630a00786bfe7333b62a0aac01743ec52edbb8e61ff74f468665d6ed0e",
+      "-e",
+      "PORT=18123",
+      "-p",
+      "127.0.0.1:18082:18123",
+      "sha256:097b243d4152a3ad7aecea7ea6a43cbbf2c6e0d9b436bd2a660ff9baf31dfca5"
+    ],
+    "returncode": 0,
+    "seconds": 0.8255560760007938
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5",
+      "python",
+      "-c",
+      "import urllib.request,time; until=time.monotonic()+60\nwhile True:\n try:\n  assert urllib.request.urlopen('http://127.0.0.1:18123/health',timeout=1).status==200; break\n except Exception:\n  if time.monotonic()>until: raise\n  time.sleep(.05)"
+    ],
+    "returncode": 0,
+    "seconds": 3.3549113780027255
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5"
+    ],
+    "returncode": 0,
+    "seconds": 3.04981082300219
+  },
+  {
+    "argv": [
+      "docker",
+      "network",
+      "inspect",
+      "77605a630a00786bfe7333b62a0aac01743ec52edbb8e61ff74f468665d6ed0e"
+    ],
+    "returncode": 0,
+    "seconds": 0.04456376799498685
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5",
+      "python",
+      "-c",
+      "import socket; s=socket.socket(); s.settimeout(1); r=s.connect_ex(('1.1.1.1',443)); print(r); assert r != 0"
+    ],
+    "returncode": 0,
+    "seconds": 3.1805588260031072
+  }
+]

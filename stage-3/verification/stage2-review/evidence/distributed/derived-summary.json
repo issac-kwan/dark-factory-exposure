@@ -1,0 +1,17 @@
+{
+  "verdict": "REJECT",
+  "service_revision": "d3277cd032b7e60135499e2b8c2662e3081740cc",
+  "profile": "distributed",
+  "requests": 4135,
+  "plans": 180,
+  "plan_max_seconds": 0.5382205980131403,
+  "summary_max_seconds": 0.09490778599865735,
+  "ordinary_max_seconds": 0.7242246639798395,
+  "export_bytes": 8468428,
+  "import_observation": {
+    "path": "/_test/import",
+    "seconds": 15.111077485023998,
+    "status": null,
+    "transport_error": "TimeoutError('timed out')"
+  }
+}

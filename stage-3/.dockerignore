@@ -1,0 +1,11 @@
+__pycache__/
+data/
+test_*.py
+*.sqlite3*
+verification/
+dev-evidence/
+benchmark.py
+scale_stage2.py
+browser_check.py
+migration_check.py
+*.md

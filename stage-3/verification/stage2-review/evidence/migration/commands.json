@@ -1,0 +1,112 @@
+[
+  {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "77605a630a00786bfe7333b62a0aac01743ec52edbb8e61ff74f468665d6ed0e",
+      "--cpus",
+      "2",
+      "--memory",
+      "3g",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result/stage-2/verification/stage2-review:/verification:ro",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3277cd0-20261217-1455/migration:/out",
+      "sha256:097b243d4152a3ad7aecea7ea6a43cbbf2c6e0d9b436bd2a660ff9baf31dfca5",
+      "python",
+      "/verification/migration_probe.py",
+      "--url",
+      "http://exposure-stage2-review-1797519242789980000:18123",
+      "--out",
+      "/out",
+      "--legacy",
+      "/verification/genuine-stage1-refusals.json",
+      "--action",
+      "seed"
+    ],
+    "returncode": 0,
+    "seconds": 1.6318021709957975
+  },
+  {
+    "argv": [
+      "docker",
+      "kill",
+      "--signal=KILL",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5"
+    ],
+    "returncode": 0,
+    "seconds": 0.23109885799931362
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5"
+    ],
+    "returncode": 0,
+    "seconds": 0.336078334999911
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5",
+      "python",
+      "-c",
+      "import urllib.request,time; until=time.monotonic()+60\nwhile True:\n try:\n  assert urllib.request.urlopen('http://127.0.0.1:18123/health',timeout=1).status==200; break\n except Exception:\n  if time.monotonic()>until: raise\n  time.sleep(.05)"
+    ],
+    "returncode": 0,
+    "seconds": 3.2676668380008778
+  },
+  {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "77605a630a00786bfe7333b62a0aac01743ec52edbb8e61ff74f468665d6ed0e",
+      "--cpus",
+      "2",
+      "--memory",
+      "3g",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result/stage-2/verification/stage2-review:/verification:ro",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3277cd0-20261217-1455/migration:/out",
+      "sha256:097b243d4152a3ad7aecea7ea6a43cbbf2c6e0d9b436bd2a660ff9baf31dfca5",
+      "python",
+      "/verification/migration_probe.py",
+      "--url",
+      "http://exposure-stage2-review-1797519242789980000:18123",
+      "--out",
+      "/out",
+      "--legacy",
+      "/verification/genuine-stage1-refusals.json",
+      "--action",
+      "check"
+    ],
+    "returncode": 0,
+    "seconds": 1.302809360997344
+  },
+  {
+    "argv": [
+      "docker",
+      "stats",
+      "--no-stream",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5"
+    ],
+    "returncode": 0,
+    "seconds": 1.0782624380008201
+  },
+  {
+    "argv": [
+      "docker",
+      "logs",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5"
+    ],
+    "returncode": 0,
+    "seconds": 3.092904709999857
+  }
+]

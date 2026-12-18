@@ -1,0 +1,13 @@
+{
+  "results": [
+    {
+      "case": "scale",
+      "status": "PASS",
+      "seconds": 57.1553606310008
+    }
+  ],
+  "requests": 4087,
+  "max_seconds": 6.170928126997751,
+  "over_one_second": 1,
+  "source_sha256": "394f8cac28d2e05f97a913b80acc3bb2c5fd46c313ec1ce6b86fa08fc40364bc"
+}

@@ -1,0 +1,46 @@
+$ docker run --rm --name df-runner-b888bd4e2579 --network df-run-02752ea9a1824963a4e57eed2d0a5d51 -v /Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/starfield-buildathon-2026:/work:ro -v /Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/official-stage2-8c9363e0-20261218-final:/out -e PYTHONDONTWRITEBYTECODE=1 -e PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 -e COLUMNS=200 -w /work df-harness-runner python -m pytest challenges/exposure/test/stage_2 --base-url http://df-svc-075df37c4025:8080 -p harness.plugin --rootdir challenges/exposure/test -q --control-dir /out/control --previous-base-url http://df-svc-c11f39a37f40:8080 --implementation-stage 2 --harness-summary /out/stage-2.counts.json
+
+..........F.                                                                                                                                                                                     [100%]
+=============================================================================================== FAILURES ===============================================================================================
+_________________________________________________________________________________ test_the_dashboard_shows_the_summary _________________________________________________________________________________
+
+fleet = namespace(body={'teams': [{'team_id': 't1', 'token': 'team-token-t1'}, {'team_id': 't2', 'token': 'team-token-t2'}], '..., ops=<harness.http.Api object at 0x7fd96282f4a0>, team=<built-in method __getitem__ of dict object at 0x7fd9626a1100>)
+post = <function post.<locals>._post at 0x7fd96262e0c0>, dashboard = <function dashboard.<locals>._dashboard at 0x7fd9626b04a0>, tid = <function tid.<locals>.<lambda> at 0x7fd96262fec0>
+
+    def test_the_dashboard_shows_the_summary(fleet, post, dashboard, tid):
+        release(fleet, post, "wren", "libz", "1.0.0", "1.1.0")
+        assert_status(post(fleet.feed, "/advisories", {
+            "advisory_id": "A1", "ecosystem": "wren", "package": "libz",
+            "ranges": [{"introduced": None, "fixed": "1.1.0"}],
+            "severity": 75, "likelihood": 100, "day": 0}), 201)
+        assert_status(scan(fleet, post, "d1", ("wren", "libz", "1.0.0")), 200)
+        page = dashboard(fx.OPS)
+        summary = assert_status(fleet.ops.get("/summary"), 200).json()
+        for name in ("day", "open_exposures", "overdue", "exploited_open", "risk"):
+            shown = page.locator(tid(f"summary-{name.replace('_', '-')}")).inner_text().strip()
+            assert shown == str(summary[name]), name
+        row = "exposure-d1/A1"
+        assert page.locator(tid(f"{row}-package")).inner_text().strip() == "wren libz"
+>       assert page.locator(tid(f"{row}-state")).inner_text().strip() == "open"
+E       AssertionError: assert 'Open' == 'open'
+E         
+E         - open
+E         ? ^
+E         + Open
+E         ? ^
+
+challenges/exposure/test/stage_2/test_sample.py:131: AssertionError
+=========================================================================================== warnings summary ===========================================================================================
+../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /work/challenges/exposure/test/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/work/challenges/exposure/test/pytest-cache-files-60bfdf_p'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /work/challenges/exposure/test/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/work/challenges/exposure/test/pytest-cache-files-s1u0lmm7'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================================================================================= short test summary info ========================================================================================
+FAILED challenges/exposure/test/stage_2/test_sample.py::test_the_dashboard_shows_the_summary - AssertionError: assert 'Open' == 'open'
+1 failed, 11 passed, 2 warnings in 12.68s
+

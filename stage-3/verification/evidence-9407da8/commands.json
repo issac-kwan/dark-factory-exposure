@@ -1,0 +1,74 @@
+[
+  {
+    "argv": [
+      "docker",
+      "version"
+    ],
+    "returncode": 0,
+    "seconds": 0.07249892400432145,
+    "log": "docker-version.log"
+  },
+  {
+    "argv": [
+      "docker",
+      "build",
+      "--progress=plain",
+      "-t",
+      "exposure-review:9407da8",
+      "/private/var/folders/x6/vhwdgp2s77l1gr657djqljph0000gn/T/exposure-9407da8-build-e54as7mk/stage-1"
+    ],
+    "returncode": 0,
+    "seconds": 5.890153986001678,
+    "log": "build.log"
+  },
+  {
+    "argv": [
+      "docker",
+      "image",
+      "inspect",
+      "exposure-review:9407da8"
+    ],
+    "returncode": 0,
+    "seconds": 0.1325870099972235,
+    "log": "image-inspect.log"
+  },
+  {
+    "argv": [
+      "docker",
+      "network",
+      "create",
+      "--internal",
+      "--label",
+      "exposure.review=9407da89c836207a9ab4e726ab05df656e66645a",
+      "exposure-review-9407da8-1797437269468991000"
+    ],
+    "returncode": 0,
+    "seconds": 0.118842992997088,
+    "log": "network-create.log"
+  },
+  {
+    "argv": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "exposure-review-9407da8-1797437269468991000",
+      "--label",
+      "exposure.review=9407da89c836207a9ab4e726ab05df656e66645a",
+      "--cpus",
+      "2",
+      "--memory",
+      "3g",
+      "--network",
+      "36bee39c254f02aa8d0f10e04828652a4e279d71ed863af5538ba57c73162946",
+      "-e",
+      "PORT=18123",
+      "-p",
+      "127.0.0.1:18081:18123",
+      "exposure-review:9407da8"
+    ],
+    "returncode": 0,
+    "seconds": 0.7840682419991936,
+    "log": "run.log"
+  }
+]

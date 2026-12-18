@@ -1,0 +1,9 @@
+{
+  "shape": "fragmented",
+  "releases": 3000,
+  "advisories": 600,
+  "deployments": 300,
+  "open_exposures": 90000,
+  "upgrades": 180,
+  "plan_seconds": 0.07821018699905835
+}

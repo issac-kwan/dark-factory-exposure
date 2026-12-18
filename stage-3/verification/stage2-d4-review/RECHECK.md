@@ -1,0 +1,7 @@
+# D4 focused preparation
+
+Prior browser assertions used to_have_text/textContent and missed CSS capitalize. The official rendered innerText failure supersedes the prior full-spec acceptance for the casing requirement. Preserve official-stage2-8c9363e0-20261218-final/report.json andstage-2.log and original reviewer history. D3 transfer/API evidence remains valid if source audit confirms unaffectedness.
+
+Prepared realChromium probe seeds three simultaneous states atday8: open(severity40), overdue(severity90), exploited+overdue(severity90, exploitedday0). It asserts exact rendered inner_text for all fields, records textContent AND computed textTransform, and compares required summary decimals/rows to actual API responses. It checks desktop/mobile, refresh token/filter retention/day9, invalid/nonops/empty token hiding, empty dataset and same-origin/error-free loading. Screenshot capture covers visible states andauth/empty. No heavy/live browser run is authorized during preparation.
+
+After corrected fullSHA and explicit coordinator writer/heavy grant: audit minimal CSS delta, build clean archived image2CPU/3GiB/internalnetwork/nondefaultPORT; run only focused rendering checks. Reuse unchanged D3/API/legacy/transfer/concurrency/fullbaseline evidence. Inspect screenshots, record explicit full-spec verdict and verifier gap, commit only new reviewer artifacts, stop own containers, release slots. Coordinator owns official cumulative rerun beforeStage2freeze; noStage3materials.

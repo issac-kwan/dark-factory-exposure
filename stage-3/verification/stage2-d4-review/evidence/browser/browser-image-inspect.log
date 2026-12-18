@@ -1,0 +1,60 @@
+[
+    {
+        "Id": "sha256:756c3024e1c90bc3474eca3188ba8c2787f14f5d13968e4b13a4af9041d8b869",
+        "RepoTags": [
+            "exposure-review-browser:playwright-1.63.0"
+        ],
+        "RepoDigests": [
+            "exposure-review-browser@sha256:756c3024e1c90bc3474eca3188ba8c2787f14f5d13968e4b13a4af9041d8b869"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-17T15:01:04.687579947Z",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "LC_ALL=C.UTF-8",
+                "PLAYWRIGHT_BROWSERS_PATH=/ms-playwright"
+            ],
+            "Cmd": [
+                "python",
+                "browser_checks.py"
+            ],
+            "WorkingDir": "/verification",
+            "Labels": {
+                "org.opencontainers.image.version": "24.04"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 1064963294,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:6078cde548a521a729def2ee7875e9f65513c18f0d4bac4db817417617d7006a",
+                "sha256:5991965051bcdcfe97704784aa7a1b31adbce9cedadd7c8eb122f6405fd87be2",
+                "sha256:62e1e8cff5cb84cdf6af61175cd55e903b27214e7579cdaab95ce7cfa294ed13",
+                "sha256:9e2a19479c3e6968535412a04e2fc264fe8ad866a55b15862099cdea3fb88262",
+                "sha256:1c008df90623f90809e378b5109696bde9bd73048328759d59f6e68ea6f334ef",
+                "sha256:f3d9bdfcb5a5c188b35419ebb438b38dae099add2d959c13db82dec67505141e"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-17T15:01:14.462788456Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:756c3024e1c90bc3474eca3188ba8c2787f14f5d13968e4b13a4af9041d8b869",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "hgjmqnhcprag4xybqjg3xbvwi",
+                    "CreatedAt": "2026-12-17T15:01:17.909343654Z"
+                }
+            ]
+        }
+    }
+]

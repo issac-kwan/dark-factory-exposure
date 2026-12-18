@@ -1,0 +1,12 @@
+{
+  "results": [
+    {
+      "case": "permissions_precedence_retry",
+      "status": "PASS",
+      "seconds": 0.11887388600734994
+    }
+  ],
+  "requests": 22,
+  "ordinary_over_budget": 0,
+  "source_sha256": "172d9b32982b6cd59da694c9273613e4deabbf98d7bfde18eda11afa0899d982"
+}

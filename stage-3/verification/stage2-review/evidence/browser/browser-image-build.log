@@ -1,0 +1,139 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Browser.Dockerfile
+#1 transferring dockerfile: 210B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/playwright/python:v1.63.0-noble
+#2 DONE 0.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM mcr.microsoft.com/playwright/python:v1.63.0-noble@sha256:72bd171a9ffc2b4b59532aaa6210e21014d07093120dc25528870c0b840da1f0
+#4 resolve mcr.microsoft.com/playwright/python:v1.63.0-noble@sha256:72bd171a9ffc2b4b59532aaa6210e21014d07093120dc25528870c0b840da1f0 0.0s done
+#4 DONE 0.1s
+
+#4 [1/3] FROM mcr.microsoft.com/playwright/python:v1.63.0-noble@sha256:72bd171a9ffc2b4b59532aaa6210e21014d07093120dc25528870c0b840da1f0
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 0B / 95.95MB 0.2s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 0B / 841.95MB 0.2s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 0B / 46.27MB 0.2s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 0B / 29.76MB 0.2s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 5.24MB / 95.95MB 0.9s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 10.49MB / 95.95MB 1.4s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 15.73MB / 95.95MB 2.0s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 3.15MB / 46.27MB 2.0s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 2.10MB / 29.76MB 2.0s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 20.97MB / 95.95MB 2.6s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 6.29MB / 46.27MB 2.9s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 4.19MB / 29.76MB 2.9s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 26.21MB / 95.95MB 3.3s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 9.44MB / 46.27MB 3.8s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 6.29MB / 29.76MB 3.8s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 31.46MB / 95.95MB 4.1s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 8.39MB / 29.76MB 4.5s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 12.58MB / 46.27MB 4.7s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 36.70MB / 95.95MB 5.0s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 10.49MB / 29.76MB 5.1s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 19.92MB / 841.95MB 5.3s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 15.73MB / 46.27MB 5.6s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 41.94MB / 95.95MB 5.9s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 12.58MB / 29.76MB 5.7s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 18.87MB / 46.27MB 6.3s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 47.19MB / 95.95MB 6.8s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 14.68MB / 29.76MB 6.6s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 22.02MB / 46.27MB 7.2s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 16.78MB / 29.76MB 7.2s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 52.43MB / 95.95MB 7.7s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 18.87MB / 29.76MB 7.8s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 25.17MB / 46.27MB 8.0s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 57.67MB / 95.95MB 8.6s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 20.97MB / 29.76MB 8.4s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 28.31MB / 46.27MB 8.9s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 23.07MB / 29.76MB 9.2s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 62.91MB / 95.95MB 9.5s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 31.46MB / 46.27MB 9.6s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 25.17MB / 29.76MB 9.9s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 68.16MB / 95.95MB 10.4s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 45.09MB / 841.95MB 10.4s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 34.60MB / 46.27MB 10.4s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 27.26MB / 29.76MB 10.5s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 73.40MB / 95.95MB 11.1s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 37.75MB / 46.27MB 11.1s
+#4 sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 29.76MB / 29.76MB 11.5s done
+#4 extracting sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 78.64MB / 95.95MB 12.0s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 40.89MB / 46.27MB 11.9s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 43.71MB / 46.27MB 12.5s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 83.89MB / 95.95MB 12.8s
+#4 sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 46.27MB / 46.27MB 13.0s done
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 89.13MB / 95.95MB 13.4s
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 95.42MB / 95.95MB 14.0s
+#4 extracting sha256:e51aee9c82ec5dd5ba2add49c45c6d85d460512757e2615b69bcdf9469c7cb58 2.5s done
+#4 extracting sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378
+#4 sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 95.95MB / 95.95MB 14.2s done
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 91.23MB / 841.95MB 15.3s
+#4 extracting sha256:8d325af5888b74be784c993fd685b8e9657598b353d41edf72820183c88d2378 3.9s done
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 136.31MB / 841.95MB 17.9s
+#4 extracting sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d
+#4 extracting sha256:780286d9a7ac6ce567a0b1125bbb28a1dbb2df0aebbf1a493789e23a31879f3d 1.3s done
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 181.40MB / 841.95MB 20.6s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 224.40MB / 841.95MB 23.0s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 267.39MB / 841.95MB 25.4s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 311.43MB / 841.95MB 27.9s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 355.47MB / 841.95MB 30.3s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 398.46MB / 841.95MB 32.7s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 443.55MB / 841.95MB 35.3s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 488.64MB / 841.95MB 37.8s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 531.63MB / 841.95MB 40.2s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 574.62MB / 841.95MB 42.8s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 618.66MB / 841.95MB 46.1s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 662.70MB / 841.95MB 50.0s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 706.74MB / 841.95MB 52.7s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 749.73MB / 841.95MB 55.5s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 793.77MB / 841.95MB 58.5s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 837.81MB / 841.95MB 61.4s
+#4 sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 841.95MB / 841.95MB 62.2s done
+#4 extracting sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1
+#4 extracting sha256:1b410ff087eccb9613563907f5381c27c0e2c02bad2a2bc9b408539c09efbac1 55.2s done
+#4 DONE 117.5s
+
+#5 [2/3] RUN pip install --no-cache-dir playwright==1.63.0
+#5 2.143 Collecting playwright==1.63.0
+#5 2.397   Downloading playwright-1.63.0-py3-none-manylinux1_x86_64.whl.metadata (3.3 kB)
+#5 2.453 Collecting pyee<14,>=13 (from playwright==1.63.0)
+#5 2.486   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+#5 2.879 Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.63.0)
+#5 2.908   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#5 2.968 Collecting typing-extensions (from pyee<14,>=13->playwright==1.63.0)
+#5 3.003   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#5 3.054 Downloading playwright-1.63.0-py3-none-manylinux1_x86_64.whl (48.2 MB)
+#5 7.101    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.2/48.2 MB 12.2 MB/s  0:00:04
+#5 7.145 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+#5 7.189    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 17.2 MB/s  0:00:00
+#5 7.224 Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+#5 7.258 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#5 7.470 Installing collected packages: typing-extensions, greenlet, pyee, playwright
+#5 12.04 
+#5 12.05 Successfully installed greenlet-3.5.6 playwright-1.63.0 pyee-13.0.1 typing-extensions-4.16.0
+#5 12.05 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#5 12.05 
+#5 12.05 [notice] A new release of pip is available: 26.2.1 -> 26.3.1
+#5 12.05 [notice] To update, run: python -m pip install --upgrade pip
+#5 DONE 13.5s
+
+#6 [3/3] WORKDIR /verification
+#6 DONE 0.1s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 9.7s done
+#7 exporting manifest sha256:e2167bedbbefb13db751581626f74d2c22ed03d6326f75f8120ffe6837fa1d0c 0.0s done
+#7 exporting config sha256:83c801eed8a42f476d9092867d1c6fa8f273404e225caa038cffb12774a1ee3e 0.0s done
+#7 exporting attestation manifest sha256:04680b898bc1b9353cc78f231acaceb6eebbf2745a832f61fba62817d5316338 0.0s done
+#7 exporting manifest list sha256:756c3024e1c90bc3474eca3188ba8c2787f14f5d13968e4b13a4af9041d8b869 0.0s done
+#7 naming to docker.io/library/exposure-review-browser:playwright-1.63.0 done
+#7 unpacking to docker.io/library/exposure-review-browser:playwright-1.63.0
+#7 unpacking to docker.io/library/exposure-review-browser:playwright-1.63.0 3.4s done
+#7 DONE 13.3s

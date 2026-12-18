@@ -1,0 +1,57 @@
+[
+  {
+    "argv": [
+      "docker",
+      "image",
+      "inspect",
+      "exposure-review-browser:playwright-1.63.0"
+    ],
+    "returncode": 0,
+    "seconds": 0.09583829199254978
+  },
+  {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--cpus",
+      "2",
+      "--memory",
+      "3g",
+      "--network",
+      "fae9f5de33a443036010c6432b7ec31ca852daad0db6fcf176de42d99d634266",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/result/stage-2/verification/stage2-d4-review:/verification:ro",
+      "-v",
+      "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d4-957e7057-20261218-1145/browser:/out",
+      "sha256:756c3024e1c90bc3474eca3188ba8c2787f14f5d13968e4b13a4af9041d8b869",
+      "python",
+      "/verification/rendered_checks.py",
+      "--url",
+      "http://exposure-stage2-d4-review-1797594286876982000:18123",
+      "--out",
+      "/out"
+    ],
+    "returncode": 0,
+    "seconds": 4.1838644429954
+  },
+  {
+    "argv": [
+      "docker",
+      "stats",
+      "--no-stream",
+      "ae122a6af3155920728e8ab8731119df9b578bd73f7e8728b4b536e4aea6e98e"
+    ],
+    "returncode": 0,
+    "seconds": 1.3973264589876635
+  },
+  {
+    "argv": [
+      "docker",
+      "logs",
+      "ae122a6af3155920728e8ab8731119df9b578bd73f7e8728b4b536e4aea6e98e"
+    ],
+    "returncode": 0,
+    "seconds": 0.04947246100346092
+  }
+]

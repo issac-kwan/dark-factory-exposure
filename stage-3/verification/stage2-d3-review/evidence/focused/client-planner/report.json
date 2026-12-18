@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "case": "planner_oracle",
+      "status": "PASS",
+      "seconds": 4.543934073008131
+    },
+    {
+      "case": "sharing_freezes_yanks",
+      "status": "PASS",
+      "seconds": 0.24813794301007874
+    },
+    {
+      "case": "freeze_boundaries",
+      "status": "PASS",
+      "seconds": 0.07421880098991096
+    },
+    {
+      "case": "transfer_corruption",
+      "status": "PASS",
+      "seconds": 0.0945590129995253
+    }
+  ],
+  "requests": 1194,
+  "ordinary_over_budget": 0,
+  "source_sha256": "172d9b32982b6cd59da694c9273613e4deabbf98d7bfde18eda11afa0899d982"
+}
