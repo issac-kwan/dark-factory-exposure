@@ -302,10 +302,9 @@ class State(HistoryMixin, BundleMixin, legacy.State):
             bisect.insort(self.release_order[key], ver)
             self.release_intervals.pop(key, None)
             response_release = copy.deepcopy(release)
-            # Keep the historical Stage 1/2 response shape when the optional
-            # Stage 3 dependency field was omitted; explicit requirements are
-            # still echoed for Stage 3 callers.
-            if "requires" not in body:
+            # Only legacy imports preserve their completed response bodies;
+            # every new Stage 3 write exposes the normalized empty list.
+            if getattr(self, "preserve_legacy_responses", False) and "requires" not in body:
                 response_release.pop("requires", None)
             result = 201, {"release": response_release}
         elif route == "advisories":
@@ -429,6 +428,7 @@ def upgrade_legacy(document):
         state.advisories[aid] = advisory
         state.by_package["plain", source["package"]].append(aid)
     state.legacy_document = copy.deepcopy(document)
+    state.preserve_legacy_responses = True
     return state
 
 

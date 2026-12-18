@@ -63,7 +63,8 @@ class HTTPTests(unittest.TestCase):
         release = {"package": "lib", "version": "1.0.0", "day": 0}
         with concurrent.futures.ThreadPoolExecutor(max_workers=50) as pool:
             results = list(pool.map(lambda _: self.call("POST", "/releases", release, "feed", "release"), range(50)))
-        self.assertTrue(all(result == (201, {"release": {**release, "ecosystem": "plain"}}) for result in results))
+        expected_release = {**release, "ecosystem": "plain", "requires": []}
+        self.assertTrue(all(result == (201, {"release": expected_release}) for result in results))
         scan = {"day": 2, "packages": [{"package": "lib", "version": "1.0.0"}]}
         expected = self.call("POST", "/deployments/d1/scans", scan, "scanner", "scan")
         self.assertEqual(expected[0], 200)
