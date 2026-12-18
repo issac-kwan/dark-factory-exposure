@@ -1,0 +1,10 @@
+{
+  "profile": "concentrated",
+  "requests": 3957,
+  "open_exposures": 180000,
+  "summary_max_seconds": 0.07644238800276071,
+  "plan_max_seconds": 0.17944138799794018,
+  "export_seconds": 0.14685734701924957,
+  "import_seconds": 1.3859274060232565,
+  "ordinary_over_budget": []
+}

@@ -1,0 +1,54 @@
+[
+    {
+        "Name": "exposure-stage2-review-1797519242789980000",
+        "Id": "77605a630a00786bfe7333b62a0aac01743ec52edbb8e61ff74f468665d6ed0e",
+        "Created": "2026-12-17T14:54:07.105626649Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.21.0.0/16",
+                    "Gateway": "172.21.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "exposure.review": "d3277cd032b7e60135499e2b8c2662e3081740cc"
+        },
+        "Containers": {
+            "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5": {
+                "Name": "exposure-stage2-review-1797519242789980000",
+                "EndpointID": "02d8621260b2e958b7087737fcf4889c7e75b9e0acd0ecd325419582b989f1c7",
+                "MacAddress": "1e:b4:c4:2f:09:10",
+                "IPv4Address": "172.21.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.21.0.0/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    }
+                }
+            }
+        }
+    }
+]

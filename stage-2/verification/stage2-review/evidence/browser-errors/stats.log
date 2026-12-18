@@ -1,0 +1,2 @@
+CONTAINER ID   NAME                                         CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+3a736e9ffb96   exposure-stage2-review-1797519242789980000   0.02%     94.09MiB / 3GiB     3.06%     17.2MB / 20.5MB   3.38MB / 129MB   1

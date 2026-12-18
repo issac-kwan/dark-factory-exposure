@@ -1,0 +1,10 @@
+{"case": "initial", "status": "PASS", "seconds": 0.3910628840094432}
+{"case": "desktop-fleet", "status": "PASS", "seconds": 2.4899233670003014}
+{"case": "filters", "status": "PASS", "seconds": 1.969375510001555}
+{"case": "refresh", "status": "PASS", "seconds": 0.673713673997554}
+{"case": "mobile", "status": "PASS", "seconds": 0.2897250870009884}
+{"case": "exact-large-decimal", "status": "PASS", "seconds": 0.12320473400177434}
+{"case": "auth-failures", "status": "PASS", "seconds": 1.0241023700073129}
+{"case": "empty", "status": "PASS", "seconds": 0.14665117301046848}
+{"case": "network-error", "status": "PASS", "seconds": 0.4792542829964077}
+{"case": "keyboard-labels", "status": "PASS", "seconds": 0.07518830698973034}
