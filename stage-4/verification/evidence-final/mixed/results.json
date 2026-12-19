@@ -1,0 +1,12 @@
+[
+  {
+    "case": "concentrated_scale",
+    "status": "PASS",
+    "seconds": 19.349268147998373
+  },
+  {
+    "case": "mixed_refusal_summary",
+    "status": "PASS",
+    "seconds": 5.133800067000266
+  }
+]

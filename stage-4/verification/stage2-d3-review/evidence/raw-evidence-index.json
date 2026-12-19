@@ -1,0 +1,350 @@
+[
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/commands.json",
+    "bytes": 3035,
+    "sha256": "f790b9c516ae03e8c77f76d680ae4bed42cf036a4406b9300f138f38eb3b7bde",
+    "committed_copy": "build/commands.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/container-inspect.log",
+    "bytes": 7468,
+    "sha256": "0057b7d9c863b106f0dcd6b09d1eb1bdab1311f73125f31af9ece1a05874c12b",
+    "committed_copy": "build/container-inspect.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/docker-version.log",
+    "bytes": 755,
+    "sha256": "a14deb6a0b40ffd8cd709847e80e7e20f8710d36d635ee072fcfb0a6fd9fb9ef",
+    "committed_copy": "build/docker-version.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/head.log",
+    "bytes": 41,
+    "sha256": "bb1b6c7d0f1cf04cf7a5cd95baebb0bd911cdf2d7fdbb8ff39e58094ccabc4ae",
+    "committed_copy": "build/head.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/image-build.log",
+    "bytes": 1553,
+    "sha256": "380f3b9a4bc0e6e98b912d0db8e3c6efdd3fc72557fa9eb606ae8962fc57b6ad",
+    "committed_copy": "build/image-build.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/image-inspect.log",
+    "bytes": 2627,
+    "sha256": "2e4a8c3859bb85d3d608a2fa889ccca4e0e8b3d3579ef3e6ad174a837d790629",
+    "committed_copy": "build/image-inspect.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/network-create.log",
+    "bytes": 65,
+    "sha256": "91379bf779056d72725d0887171d69f87aec7dbd36d479889bb5a95e75c43291",
+    "committed_copy": "build/network-create.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/network-inspect.log",
+    "bytes": 1698,
+    "sha256": "9691f873771aac6cbc8e7092fd79e73584a95e03f3ae647b2b82935069a34b89",
+    "committed_copy": "build/network-inspect.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/outbound-blocked.log",
+    "bytes": 4,
+    "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c",
+    "committed_copy": "build/outbound-blocked.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/ready.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committed_copy": "build/ready.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/service-start.log",
+    "bytes": 65,
+    "sha256": "9bfb0e85395b901bb5c6eb479da8096907f6a5fe1be3e099734fd4ee5a580900",
+    "committed_copy": "build/service-start.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/build/stage1-tree.log",
+    "bytes": 41,
+    "sha256": "cdd4c572f40045e907041f4227c01d7fc5845a84a42971ed8e6483ed2d3bac55",
+    "committed_copy": "build/stage1-tree.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-corruption/corruption-result.json",
+    "bytes": 1096,
+    "sha256": "1ae6aeb1948c0cdc8977fac367efa23d03ba24646f8972d6d6b472d6a13165de",
+    "committed_copy": "focused/client-corruption/corruption-result.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-corruption/http.jsonl",
+    "bytes": 528172,
+    "sha256": "2855835a1b2fc1cb5dfc35a7f6034a03b21181c3e0c7b414a59db2f0ffecdac9",
+    "committed_copy": null
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-corruption.log",
+    "bytes": 795,
+    "sha256": "5cff6b5def636ec712cffc82d6247abe4701ef33b5e36de75905a1c5ad79599c",
+    "committed_copy": "focused/client-corruption.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-legacy-check.log",
+    "bytes": 200,
+    "sha256": "1ab79b19ac30133965a28a2d1b930b9d9b6a5f9a708a1ca38cbe9f70e6bc29e3",
+    "committed_copy": "focused/client-legacy-check.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-legacy-seed.log",
+    "bytes": 199,
+    "sha256": "c68e2c54869dfeeaa5847d4dfdbc740465fdc693de41f9f360a10ff15d29f091",
+    "committed_copy": "focused/client-legacy-seed.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-planner/http.jsonl",
+    "bytes": 723467,
+    "sha256": "719c3d1a5dfd5af58d2293cd97051d8bc5b2b0f43bfc4dbc8335910101febee5",
+    "committed_copy": null
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-planner/report.json",
+    "bytes": 593,
+    "sha256": "d202dfb27e763bdb434e270c8e2af12b21cb1e93f96ad86124426b4ef5fdf4e0",
+    "committed_copy": "focused/client-planner/report.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-planner/results.json",
+    "bytes": 398,
+    "sha256": "bb6671af3cf8a1438507847dfdae838465cd372fc49537451f1b76c1a3a35552",
+    "committed_copy": "focused/client-planner/results.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/client-planner.log",
+    "bytes": 320,
+    "sha256": "14035de1ec7443c20e299b53c4dcd1a42e53a65f20b0454428d3ab004f11f16b",
+    "committed_copy": "focused/client-planner.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/commands.json",
+    "bytes": 5815,
+    "sha256": "ca38babb36e08a0587117317bb605b9b306c47422f410d0d04cf6aec4a0f6b5d",
+    "committed_copy": "focused/commands.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/legacy/http.jsonl",
+    "bytes": 43260,
+    "sha256": "837b93fdd329c4b023fb079292a252c2fb157b81ed4e19ef2c215b2a40988bfb",
+    "committed_copy": null
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/legacy/migration-checkpoint.json",
+    "bytes": 6204,
+    "sha256": "edb210751fe4a07dfa2cd589ba6471c8a02f927526cf0cf50a958ba947bf4d87",
+    "committed_copy": "focused/legacy/migration-checkpoint.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/legacy-kill.log",
+    "bytes": 65,
+    "sha256": "9bfb0e85395b901bb5c6eb479da8096907f6a5fe1be3e099734fd4ee5a580900",
+    "committed_copy": "focused/legacy-kill.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/legacy-ready.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committed_copy": "focused/legacy-ready.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/legacy-recovery-seconds.json",
+    "bytes": 31,
+    "sha256": "b0f521ed5bc98443895cb5b00d43e16d296c1484a9c15e5da2d324efc422a0ca",
+    "committed_copy": "focused/legacy-recovery-seconds.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/legacy-restart.log",
+    "bytes": 65,
+    "sha256": "9bfb0e85395b901bb5c6eb479da8096907f6a5fe1be3e099734fd4ee5a580900",
+    "committed_copy": "focused/legacy-restart.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/phase-result.json",
+    "bytes": 37,
+    "sha256": "1b03fd415d394e6b5a9256f4ba61b05dd55a7cbc2b6b3f24066f79ff13a647ab",
+    "committed_copy": "focused/phase-result.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/service-log.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committed_copy": "focused/service-log.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/focused/stats.log",
+    "bytes": 273,
+    "sha256": "450b265d559e368c40e1ccc0db37b0db205c2dbf73fb35a6fc38dd46bfb6745f",
+    "committed_copy": "focused/stats.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/provenance.json",
+    "bytes": 568,
+    "sha256": "dc4d54704d79818c127f6522cbf7b497d0b3d43562034cd02b8d5721ac567c79",
+    "committed_copy": "provenance.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/stop/commands.json",
+    "bytes": 570,
+    "sha256": "3512be321cfccbb994948155dda07ab07e4db72a818e57daa85cca54117402de",
+    "committed_copy": "stop/commands.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/stop/final-inspect.log",
+    "bytes": 7240,
+    "sha256": "1199d300573266bc0f9bc5d9533b8f3f56432344451f060d26c43d0edf7b15a0",
+    "committed_copy": "stop/final-inspect.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/stop/phase-result.json",
+    "bytes": 34,
+    "sha256": "ce1ce70aafa8c1d101f9b19cfb00aa89b53f5d91b91c0c06d4b23d72bc1df19a",
+    "committed_copy": "stop/phase-result.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/stop/service-final.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committed_copy": "stop/service-final.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/stop/stop.log",
+    "bytes": 65,
+    "sha256": "9bfb0e85395b901bb5c6eb479da8096907f6a5fe1be3e099734fd4ee5a580900",
+    "committed_copy": "stop/stop.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-fresh/fresh-result.json",
+    "bytes": 244,
+    "sha256": "f1122834024e12622b65ee3dfd38d2825d8e8e4e886c64be00384bd7d515c2f9",
+    "committed_copy": "transfer/client-fresh/fresh-result.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-fresh/http.jsonl",
+    "bytes": 21765922,
+    "sha256": "41210fc80dd1eb6c5de0ebe375420f5b70ae2dc978739ede179e31a22d5ddf15",
+    "committed_copy": null
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-fresh.log",
+    "bytes": 231,
+    "sha256": "f9d0a3bb04c2d83b4b082b2c300a918d0031de53140f405ab258e28aa5c7ee09",
+    "committed_copy": "transfer/client-fresh.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-import/http.jsonl",
+    "bytes": 25219859,
+    "sha256": "965737d7e63a8ff7ee70d4f8e3cac15cf4c44cace3d8beb7d761983c89284158",
+    "committed_copy": null
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-import/import-result.json",
+    "bytes": 243,
+    "sha256": "16b50546f9291d5588bb19736161b221dfe8c2274e7bae20f95e07a6bc9ece28",
+    "committed_copy": "transfer/client-import/import-result.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-import.log",
+    "bytes": 230,
+    "sha256": "e21536543df4c7a76953d99eecb5ec3e783de3244a1fce8dbb5595981ed3f881",
+    "committed_copy": "transfer/client-import.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-restart-check/check-result.json",
+    "bytes": 195,
+    "sha256": "56feeee455f7c84009fd3f5d8746e1377e554dfc6c74683e17ae01e95637d24c",
+    "committed_copy": "transfer/client-restart-check/check-result.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-restart-check/http.jsonl",
+    "bytes": 13297264,
+    "sha256": "5cad27c1a4076adeeab34c1d4310d4b781a744a7f72fbbd5a270db97b3c80a44",
+    "committed_copy": null
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/client-restart-check.log",
+    "bytes": 184,
+    "sha256": "e335d02379d6fca67cfebf25cf8bb41db44d52b05d17138674f8f47d293725f2",
+    "committed_copy": "transfer/client-restart-check.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/commands.json",
+    "bytes": 5813,
+    "sha256": "e5d4e36a4a0f904a9ebba6eecd92d0a12b47f3cf2913a870fb6e3d66f70e943b",
+    "committed_copy": "transfer/commands.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/fresh-owned-container.json",
+    "bytes": 81,
+    "sha256": "8fda493678c05d0f3651cd2ece8e938338c03e397906533cd5f2bb161a12ff2c",
+    "committed_copy": "transfer/fresh-owned-container.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/fresh-ready.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committed_copy": "transfer/fresh-ready.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/fresh-start.log",
+    "bytes": 65,
+    "sha256": "a6acba345982ef7a4df45831ae060b823b879660f5077390e4e95b1e523a319a",
+    "committed_copy": "transfer/fresh-start.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/fresh-stop.log",
+    "bytes": 65,
+    "sha256": "a6acba345982ef7a4df45831ae060b823b879660f5077390e4e95b1e523a319a",
+    "committed_copy": "transfer/fresh-stop.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/large-kill.log",
+    "bytes": 65,
+    "sha256": "9bfb0e85395b901bb5c6eb479da8096907f6a5fe1be3e099734fd4ee5a580900",
+    "committed_copy": "transfer/large-kill.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/large-ready.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committed_copy": "transfer/large-ready.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/large-restart.log",
+    "bytes": 65,
+    "sha256": "9bfb0e85395b901bb5c6eb479da8096907f6a5fe1be3e099734fd4ee5a580900",
+    "committed_copy": "transfer/large-restart.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/phase-result.json",
+    "bytes": 38,
+    "sha256": "5ea4bbae3b7e38b5e876b6bdda4667c52b4e55be376460cf83a3179194594657",
+    "committed_copy": "transfer/phase-result.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/recovery-seconds.json",
+    "bytes": 30,
+    "sha256": "1e81009133b6858eb56defa0fc979c190ab97dc63ea283eb60a023158bc86df2",
+    "committed_copy": "transfer/recovery-seconds.json"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/service-log.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "committed_copy": "transfer/service-log.log"
+  },
+  {
+    "path": "/Users/kwanchingnam/Documents/ChatGPT/Dark Factory Hackathon/band-work/checks/reviewer-stage2-d3-8c9363e0-20261218-1130/transfer/stats.log",
+    "bytes": 271,
+    "sha256": "4620cd3e2964259d373cecbf464672846acfe7cdcba861cd91f086f689eb404b",
+    "committed_copy": "transfer/stats.log"
+  }
+]

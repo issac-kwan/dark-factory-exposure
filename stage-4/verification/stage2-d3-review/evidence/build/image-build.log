@@ -1,0 +1,42 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 275B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 180B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 85.22kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] COPY domain.py legacy_domain.py versions.py service.py ./
+#7 DONE 0.1s
+
+#8 [4/5] COPY dashboard ./dashboard
+#8 DONE 0.0s
+
+#9 [5/5] RUN mkdir -p /app/data
+#9 DONE 0.8s
+
+#10 exporting to image
+#10 exporting layers 0.1s done
+#10 exporting manifest sha256:097d6b114d53e679497fb5ce45558f9d7d1f31e145af3a29d3e1b111159f2c37 0.0s done
+#10 exporting config sha256:b993925d2b270a7878d531cee803a3d3641098ad2f927140db602b158e8e51e3 0.0s done
+#10 exporting attestation manifest sha256:d160023cb6957dac919438d67977b0fee910c432fd9d5afb2698c9b9e151c21c 0.0s done
+#10 exporting manifest list sha256:f491822d11eaa8a3d2b30cca1454ca643312c23b997d945e1395c8a3b5aea6b4 0.0s done
+#10 naming to docker.io/library/exposure-stage2-d3-review:8c9363e0 done
+#10 unpacking to docker.io/library/exposure-stage2-d3-review:8c9363e0 0.1s done
+#10 DONE 0.4s

@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "case": "concentrated_scale",
+      "status": "FAIL",
+      "error": "AssertionError({'summary_requests': 50, 'summary_max_seconds': 7.261313907998556, 'plan_seconds': 2.7880471300013596, 'open_exposures': 180000, 'releases_one_package': 3000, 'advisories_one_package': 600, 'distinct_current_versions': False})",
+      "seconds": 30.53931696899963
+    }
+  ],
+  "requests": 3953,
+  "max_seconds": 7.261313907998556,
+  "over_one_second": 45,
+  "source_sha256": "3b4e8b5bd006e904b6968b1e85049d8f20c52a98e1e579507ad5d8f41efc945d"
+}

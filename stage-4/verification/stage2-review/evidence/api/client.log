@@ -1,0 +1,12 @@
+{"case": "version_orders", "status": "PASS", "seconds": 2.0447596830053953}
+{"case": "identity_and_text", "status": "PASS", "seconds": 0.3103192139969906}
+{"case": "validation", "status": "PASS", "seconds": 0.2846324770071078}
+{"case": "ecosystems", "status": "PASS", "seconds": 0.09215747099369764}
+{"case": "sharing_freezes_yanks", "status": "PASS", "seconds": 0.3115630880056415}
+{"case": "permissions_precedence_retry", "status": "FAIL", "error": "AssertionError({'seq': 622, 'method': 'POST', 'path': '/freezes', 'body': {'deployment_id': 'd1', 'day': 1, 'from': 0, 'until': 1}, 'raw': None, 'caller': 'team1', 'key': 'repeat-team1', 'status': 422, 'response': {'error': {'code': 'validation_failed', 'message': 'validation failed'}}, 'seconds': 0.0021054399985587224})", "seconds": 0.04577634499582928}
+{"case": "freeze_boundaries", "status": "PASS", "seconds": 0.09145377000095323}
+{"case": "transfer_corruption", "status": "PASS", "seconds": 0.1049870569986524}
+{"case": "cumulative", "status": "PASS", "seconds": 0.10585096100112423}
+{"case": "migration", "status": "PASS", "seconds": 0.13435880400356837}
+{"case": "concurrency", "status": "PASS", "seconds": 0.43646386999171227}
+{"case": "planner_oracle", "status": "PASS", "seconds": 4.663256273997831}

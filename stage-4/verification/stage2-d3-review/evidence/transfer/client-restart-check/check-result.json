@@ -1,0 +1,7 @@
+{
+  "action": "check",
+  "fixture_sha256": "26cf416029a0d27cada85eaafd84be2406360ff9bd8c6b34f50e81474d8bdee2",
+  "status": "PASS",
+  "requests": 187,
+  "max_request_seconds": 0.3689133430016227
+}

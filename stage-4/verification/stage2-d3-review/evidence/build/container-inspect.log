@@ -1,0 +1,208 @@
+[
+    {
+        "Id": "66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab",
+        "Created": "2026-12-18T11:29:29.194654861Z",
+        "Path": "python",
+        "Args": [
+            "service.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 45869,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-18T11:29:29.366807737Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:f491822d11eaa8a3d2b30cca1454ca643312c23b997d945e1395c8a3b5aea6b4",
+        "ResolvConfPath": "/var/lib/docker/containers/66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab/hostname",
+        "HostsPath": "/var/lib/docker/containers/66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab/hosts",
+        "LogPath": "/var/lib/docker/containers/66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab/66cacf31cb26f8fce5f691624bf5514b463ab5247ad87d36af5ae3c111cdd7ab-json.log",
+        "Name": "/exposure-stage2-d3-review-1797593364825207000",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "ca9a9025700092d66b4fd62dd252bc8d22bcbb8065219ff9ec23c42eb670578c",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 3221225472,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 6442450944,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "66cacf31cb26",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PORT=18123",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c",
+                "PYTHONUNBUFFERED=1",
+                "DATA_DIR=/app/data"
+            ],
+            "Cmd": [
+                "python",
+                "service.py"
+            ],
+            "Image": "sha256:f491822d11eaa8a3d2b30cca1454ca643312c23b997d945e1395c8a3b5aea6b4",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "SandboxID": "7ecb6f44ad65f84395d8bbcc9117779f35d40b5490797d1f6af3217408b9c544",
+            "SandboxKey": "/var/run/docker/netns/7ecb6f44ad65",
+            "Ports": {
+                "8080/tcp": null
+            },
+            "Networks": {
+                "exposure-stage2-d3-review-1797593364825207000": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "ca9a9025700092d66b4fd62dd252bc8d22bcbb8065219ff9ec23c42eb670578c",
+                    "EndpointID": "4b61447e290d48fae1a3367bb6a06d19fcfbb590364e7b9124921ed44d34a24d",
+                    "Gateway": "",
+                    "IPAddress": "172.22.0.2",
+                    "MacAddress": "aa:2a:f6:02:70:2e",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "exposure-stage2-d3-review-1797593364825207000",
+                        "66cacf31cb26"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:097d6b114d53e679497fb5ce45558f9d7d1f31e145af3a29d3e1b111159f2c37",
+            "size": 1809,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

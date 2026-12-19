@@ -1,3 +1,12 @@
+> Owner update: the current Stage 4 work may be pushed as an unaccepted checkpoint.
+> This supersedes the push gate only; review, verification and freeze gates remain.
+
+> Update, 19 December 2026: Stage 4 implementation and local application checks
+> are complete in the working tree. Official/container/browser acceptance and
+> independent review are blocked or outstanding; no Stage 4 freeze or push has
+> occurred. See [STAGE-4-RESULT.md](STAGE-4-RESULT.md). The release gates below remain
+> in force.
+
 # Exposure — Stage 4 delivery and final evidence
 
 ## Current authority and frozen predecessors

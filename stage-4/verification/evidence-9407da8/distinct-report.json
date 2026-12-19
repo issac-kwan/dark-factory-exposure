@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "case": "concentrated_scale",
+      "status": "FAIL",
+      "error": "TimeoutError('timed out')",
+      "seconds": 38.38513723399956
+    }
+  ],
+  "requests": 3953,
+  "max_seconds": 15.013197756998125,
+  "over_one_second": 45,
+  "source_sha256": "3ef176d6966588f4cb3dd2adcba7ad725670ff16c5eeb0f1282d8129cc5bd2ff"
+}

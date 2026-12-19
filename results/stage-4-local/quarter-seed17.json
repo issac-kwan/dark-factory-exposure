@@ -1,0 +1,74 @@
+{
+  "seed": 17,
+  "deployments": 40,
+  "packages": 20,
+  "advisories": 70,
+  "days": 42,
+  "profile": "interrupted",
+  "seconds": 19.70331757402164,
+  "requests": 2762,
+  "slowest": [
+    [
+      "POST",
+      "/plans",
+      0.17148348400951363
+    ],
+    [
+      "POST",
+      "/plans",
+      0.12441871198825538
+    ],
+    [
+      "POST",
+      "/plans",
+      0.10393335900153033
+    ],
+    [
+      "POST",
+      "/plans",
+      0.1012168479792308
+    ],
+    [
+      "POST",
+      "/plans",
+      0.10026061499956995
+    ],
+    [
+      "POST",
+      "/deployments/d021/scans",
+      0.08953819400630891
+    ],
+    [
+      "POST",
+      "/plans",
+      0.08719248601119034
+    ],
+    [
+      "POST",
+      "/plans",
+      0.08381766802631319
+    ],
+    [
+      "POST",
+      "/plans",
+      0.08026640900061466
+    ],
+    [
+      "POST",
+      "/plans",
+      0.07790938601829112
+    ],
+    [
+      "POST",
+      "/plans",
+      0.07786427301471122
+    ],
+    [
+      "POST",
+      "/plans",
+      0.0712146759906318
+    ]
+  ],
+  "status": "PASS",
+  "mode": "in-process, unconstrained host, not official isolated acceptance"
+}

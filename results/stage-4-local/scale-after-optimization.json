@@ -1,0 +1,18 @@
+{
+  "mode": "in-process domain only, unconstrained host",
+  "deployments": 300,
+  "teams": 20,
+  "packages": 100,
+  "releases": 3000,
+  "advisories": 600,
+  "installed_per_deployment": 30,
+  "timings": {
+    "amendment_300_deployment_fanout": 0.0031610470032319427,
+    "late_scan_14_days": 0.22175525801139884,
+    "current_summary_180000_exposures": 0.17508330597775057,
+    "as_of_summary": 0.5337442719901446,
+    "known_summary": 0.42229947200394236,
+    "plan_1000_slots": 0.45674012499512173
+  },
+  "history_scope": "180 days; one deployment scanned daily, 299 initial scans; not exhaustive maximum event history"
+}

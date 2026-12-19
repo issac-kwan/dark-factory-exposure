@@ -1,0 +1,4 @@
+{"case": "planner_oracle", "status": "PASS", "seconds": 4.543934073008131}
+{"case": "sharing_freezes_yanks", "status": "PASS", "seconds": 0.24813794301007874}
+{"case": "freeze_boundaries", "status": "PASS", "seconds": 0.07421880098991096}
+{"case": "transfer_corruption", "status": "PASS", "seconds": 0.0945590129995253}

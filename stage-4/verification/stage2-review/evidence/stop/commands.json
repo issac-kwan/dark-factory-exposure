@@ -1,0 +1,29 @@
+[
+  {
+    "argv": [
+      "docker",
+      "logs",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5"
+    ],
+    "returncode": 0,
+    "seconds": 3.1103521320037544
+  },
+  {
+    "argv": [
+      "docker",
+      "stop",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5"
+    ],
+    "returncode": 0,
+    "seconds": 10.229289370006882
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5"
+    ],
+    "returncode": 0,
+    "seconds": 0.12385056700441055
+  }
+]

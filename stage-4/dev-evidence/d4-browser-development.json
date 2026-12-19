@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "rendered_states": [
+    {
+      "id": "A-open",
+      "expected": "open",
+      "inner_text": "open",
+      "text_content": "open",
+      "text_transform": "none"
+    },
+    {
+      "id": "B-overdue",
+      "expected": "overdue",
+      "inner_text": "overdue",
+      "text_content": "overdue",
+      "text_transform": "none"
+    },
+    {
+      "id": "C-exploited",
+      "expected": "exploited",
+      "inner_text": "exploited",
+      "text_content": "exploited",
+      "text_transform": "none"
+    }
+  ],
+  "checks": [
+    "initial hidden",
+    "API-to-visible state/package/version/due/summary",
+    "exploited overrides overdue",
+    "exact25-digit integers",
+    "refresh retains token/filter",
+    "nonops hides fleet",
+    "empty fleet",
+    "same-origin only"
+  ],
+  "browser_requests": 13,
+  "page_errors": []
+}

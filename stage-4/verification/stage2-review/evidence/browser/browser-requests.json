@@ -1,0 +1,158 @@
+[
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/dashboard",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/dashboard/style.css",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/dashboard/app.js",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=crane",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=wren",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=plain",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/summary",
+    "method": "GET"
+  },
+  {
+    "url": "http://exposure-stage2-review-1797519242789980000:18123/exposures?limit=50&ecosystem=heron",
+    "method": "GET"
+  }
+]

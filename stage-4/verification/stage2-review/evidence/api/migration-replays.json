@@ -1,0 +1,72 @@
+{
+  "fixture_sha256": "5b8c4c69f49157f2feac18bcfc536f17d44dbfd03fc79a5ed5fac86fafba488b",
+  "completed": [
+    {
+      "path": "/releases",
+      "key": "old-release",
+      "status": 201
+    },
+    {
+      "path": "/deployments/d1/scans",
+      "key": "old-refusal",
+      "status": 409
+    },
+    {
+      "path": "/releases",
+      "key": "second-release",
+      "status": 201
+    },
+    {
+      "path": "/tokens",
+      "key": "scanner-rotation",
+      "status": 200
+    },
+    {
+      "path": "/deployments/d1/scans",
+      "key": "new-scan",
+      "status": 200
+    },
+    {
+      "path": "/advisories",
+      "key": "advisory",
+      "status": 201
+    },
+    {
+      "path": "/advisories/A1/exploited",
+      "key": "exploit",
+      "status": 200
+    },
+    {
+      "path": "/plans",
+      "key": "old-plan",
+      "status": 201
+    },
+    {
+      "path": "/tokens",
+      "key": "team-rotation",
+      "status": 200
+    },
+    {
+      "path": "/tokens",
+      "key": "feed-rotation",
+      "status": 200
+    },
+    {
+      "path": "/advisories/missing/exploited",
+      "key": "missing-advisory",
+      "status": 404
+    },
+    {
+      "path": "/releases",
+      "key": "team-refusal",
+      "status": 403
+    }
+  ],
+  "summary": {
+    "day": 1,
+    "exploited_open": 1,
+    "open_exposures": 1,
+    "overdue": 0,
+    "risk": 2700
+  }
+}

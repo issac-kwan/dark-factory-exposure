@@ -1,0 +1,32 @@
+{"stage": 1, "name": "test_a_change_gives_a_deployment_new_criticality", "variant": {}, "status": "PASS", "seconds": 0.03886628701002337}
+{"stage": 1, "name": "test_a_new_token_replaces_the_feeds", "variant": {}, "status": "PASS", "seconds": 0.05723518901504576}
+{"stage": 1, "name": "test_a_plan_closes_it_after_the_next_scan", "variant": {}, "status": "PASS", "seconds": 0.2127914520096965}
+{"stage": 1, "name": "test_a_scan_opens_an_exposure", "variant": {}, "status": "PASS", "seconds": 0.15428719800547697}
+{"stage": 1, "name": "test_a_small_quarter_adds_up", "variant": {}, "status": "PASS", "seconds": 0.7664394180173986}
+{"stage": 1, "name": "test_another_team_cannot_see_a_deployment", "variant": {}, "status": "PASS", "seconds": 0.0007482810178771615}
+{"stage": 1, "name": "test_health", "variant": {}, "status": "PASS", "seconds": 0.0004499680071603507}
+{"stage": 1, "name": "test_summary_weighs_risk", "variant": {}, "status": "PASS", "seconds": 0.10016214099596255}
+{"stage": 2, "name": "test_a_freeze_answers_what_it_freezes", "variant": {}, "status": "PASS", "seconds": 0.02058784998371266}
+{"stage": 2, "name": "test_a_package_is_its_ecosystem_and_its_name", "variant": {}, "status": "PASS", "seconds": 0.10087915099575184}
+{"stage": 2, "name": "test_a_small_quarter_in_four_ecosystems_adds_up", "variant": {}, "status": "PASS", "seconds": 0.7723445750016253}
+{"stage": 2, "name": "test_a_yanked_release_is_never_planned", "variant": {}, "status": "PASS", "seconds": 0.13771366100991145}
+{"stage": 2, "name": "test_an_unknown_ecosystem_is_422", "variant": {}, "status": "PASS", "seconds": 0.019697462994372472}
+{"stage": 2, "name": "test_one_version_written_two_ways", "variant": {}, "status": "PASS", "seconds": 0.05974877401604317}
+{"stage": 2, "name": "test_upgrades_to_one_version_share_a_slot", "variant": {}, "status": "PASS", "seconds": 0.15920822700718418}
+{"stage": 2, "name": "test_versions_compare_in_their_ecosystem", "variant": {"ecosystem": "plain", "older": "1.9.0", "newer": "1.10.0"}, "status": "PASS", "seconds": 0.09951005000039004}
+{"stage": 2, "name": "test_versions_compare_in_their_ecosystem", "variant": {"ecosystem": "wren", "older": "2.0.0-rc.1", "newer": "2.0.0"}, "status": "PASS", "seconds": 0.09984661100315861}
+{"stage": 2, "name": "test_versions_compare_in_their_ecosystem", "variant": {"ecosystem": "heron", "older": "9.0", "newer": "1!0.1"}, "status": "PASS", "seconds": 0.10143147700000554}
+{"stage": 2, "name": "test_versions_compare_in_their_ecosystem", "variant": {"ecosystem": "crane", "older": "1.0~rc1-1", "newer": "1.0-1"}, "status": "PASS", "seconds": 0.10302287500235252}
+{"stage": 3, "name": "test_a_deployment_can_be_read_as_it_stood", "variant": {}, "status": "PASS", "seconds": 0.06081710700527765}
+{"stage": 3, "name": "test_a_release_shows_what_it_requires", "variant": {}, "status": "PASS", "seconds": 0.04024515001219697}
+{"stage": 3, "name": "test_a_small_quarter_with_requirements_adds_up", "variant": {}, "status": "PASS", "seconds": 0.5990455329883844}
+{"stage": 3, "name": "test_an_upgrade_keeps_what_requires_it_working", "variant": {}, "status": "PASS", "seconds": 0.14816075502312742}
+{"stage": 3, "name": "test_exposures_can_be_read_as_they_stood", "variant": {}, "status": "PASS", "seconds": 0.10190478101139888}
+{"stage": 3, "name": "test_via_names_the_top_level_packages", "variant": {}, "status": "PASS", "seconds": 0.12378569101565517}
+{"stage": 4, "name": "test_a_late_scan_rewrites_the_days_it_covers", "variant": {}, "status": "PASS", "seconds": 0.06424198098829947}
+{"stage": 4, "name": "test_a_small_quarter_with_revisions_adds_up", "variant": {}, "status": "PASS", "seconds": 8.945097581978189}
+{"stage": 4, "name": "test_a_withdrawal_closes_its_exposures", "variant": {}, "status": "PASS", "seconds": 0.0472721979895141}
+{"stage": 4, "name": "test_an_accepted_exposure_weighs_nothing", "variant": {}, "status": "PASS", "seconds": 0.026771408010972664}
+{"stage": 4, "name": "test_an_amendment_changes_what_an_advisory_covers", "variant": {}, "status": "PASS", "seconds": 0.046280085982289165}
+{"stage": 4, "name": "test_an_exploit_flag_can_say_since_when", "variant": {}, "status": "PASS", "seconds": 0.022938238020287827}
+{"mode": "in-process application only; not official harness", "requests": 1656, "max_request_seconds": 0.05677507701329887}

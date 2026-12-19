@@ -1,0 +1,11 @@
+{
+  "revision": "d3277cd032b7e60135499e2b8c2662e3081740cc",
+  "image": "sha256:097b243d4152a3ad7aecea7ea6a43cbbf2c6e0d9b436bd2a660ff9baf31dfca5",
+  "tag": "exposure-stage2-review:d3277cd0",
+  "container": "3a736e9ffb96f74d5e774667354b67505805051e5df10cd59966768eb80981f5",
+  "name": "exposure-stage2-review-1797519242789980000",
+  "network": "77605a630a00786bfe7333b62a0aac01743ec52edbb8e61ff74f468665d6ed0e",
+  "build_context": "/var/folders/x6/vhwdgp2s77l1gr657djqljph0000gn/T/stage2-exact-review-9k4tpkdl/stage-2",
+  "frozen_stage1_tree": "932512dce85c50be7020f46356601fa6049935f9",
+  "startup_seconds": 4.182174804001988
+}

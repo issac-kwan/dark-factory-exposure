@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "case": "fragmented_scale",
+      "status": "PASS",
+      "seconds": 20.591200888000458
+    },
+    {
+      "case": "incomparable_scale",
+      "status": "PASS",
+      "seconds": 24.06188411399853
+    }
+  ],
+  "requests": 7806,
+  "max_seconds": 0.8464371800000663,
+  "over_one_second": 0,
+  "source_sha256": "394f8cac28d2e05f97a913b80acc3bb2c5fd46c313ec1ce6b86fa08fc40364bc"
+}

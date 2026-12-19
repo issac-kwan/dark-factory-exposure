@@ -1,0 +1,246 @@
+{
+  "mode": "in-process application only; not official harness",
+  "tests": [
+    {
+      "stage": 1,
+      "name": "test_a_change_gives_a_deployment_new_criticality",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.019267641997430474
+    },
+    {
+      "stage": 1,
+      "name": "test_a_new_token_replaces_the_feeds",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.06118930099182762
+    },
+    {
+      "stage": 1,
+      "name": "test_a_plan_closes_it_after_the_next_scan",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.12951090899878182
+    },
+    {
+      "stage": 1,
+      "name": "test_a_scan_opens_an_exposure",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.06863519697799347
+    },
+    {
+      "stage": 1,
+      "name": "test_a_small_quarter_adds_up",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.7682830539997667
+    },
+    {
+      "stage": 1,
+      "name": "test_another_team_cannot_see_a_deployment",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.0012676389887928963
+    },
+    {
+      "stage": 1,
+      "name": "test_health",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.0005556179967243224
+    },
+    {
+      "stage": 1,
+      "name": "test_summary_weighs_risk",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.06380493901087902
+    },
+    {
+      "stage": 2,
+      "name": "test_a_freeze_answers_what_it_freezes",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.012463204009691253
+    },
+    {
+      "stage": 2,
+      "name": "test_a_package_is_its_ecosystem_and_its_name",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.06292501700227149
+    },
+    {
+      "stage": 2,
+      "name": "test_a_small_quarter_in_four_ecosystems_adds_up",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.44292838900582865
+    },
+    {
+      "stage": 2,
+      "name": "test_a_yanked_release_is_never_planned",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.09461425599874929
+    },
+    {
+      "stage": 2,
+      "name": "test_an_unknown_ecosystem_is_422",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.013655260001542047
+    },
+    {
+      "stage": 2,
+      "name": "test_one_version_written_two_ways",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.039280639990465716
+    },
+    {
+      "stage": 2,
+      "name": "test_the_dashboard_shows_the_summary",
+      "status": "BLOCKED",
+      "reason": "browser and HTTP listener unavailable"
+    },
+    {
+      "stage": 2,
+      "name": "test_upgrades_to_one_version_share_a_slot",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.1008629190037027
+    },
+    {
+      "stage": 2,
+      "name": "test_versions_compare_in_their_ecosystem",
+      "variant": {
+        "ecosystem": "plain",
+        "older": "1.9.0",
+        "newer": "1.10.0"
+      },
+      "status": "PASS",
+      "seconds": 0.07383715498144738
+    },
+    {
+      "stage": 2,
+      "name": "test_versions_compare_in_their_ecosystem",
+      "variant": {
+        "ecosystem": "wren",
+        "older": "2.0.0-rc.1",
+        "newer": "2.0.0"
+      },
+      "status": "PASS",
+      "seconds": 0.06921171399881132
+    },
+    {
+      "stage": 2,
+      "name": "test_versions_compare_in_their_ecosystem",
+      "variant": {
+        "ecosystem": "heron",
+        "older": "9.0",
+        "newer": "1!0.1"
+      },
+      "status": "PASS",
+      "seconds": 0.07169289700686932
+    },
+    {
+      "stage": 2,
+      "name": "test_versions_compare_in_their_ecosystem",
+      "variant": {
+        "ecosystem": "crane",
+        "older": "1.0~rc1-1",
+        "newer": "1.0-1"
+      },
+      "status": "PASS",
+      "seconds": 0.059344567998778075
+    },
+    {
+      "stage": 3,
+      "name": "test_a_deployment_can_be_read_as_it_stood",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.04700799801503308
+    },
+    {
+      "stage": 3,
+      "name": "test_a_release_shows_what_it_requires",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.039821080019464716
+    },
+    {
+      "stage": 3,
+      "name": "test_a_small_quarter_with_requirements_adds_up",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.6046924859983847
+    },
+    {
+      "stage": 3,
+      "name": "test_an_upgrade_keeps_what_requires_it_working",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.14115911899716593
+    },
+    {
+      "stage": 3,
+      "name": "test_exposures_can_be_read_as_they_stood",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.10195179801667109
+    },
+    {
+      "stage": 3,
+      "name": "test_via_names_the_top_level_packages",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.12322533701080829
+    },
+    {
+      "stage": 4,
+      "name": "test_a_late_scan_rewrites_the_days_it_covers",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.06363280199002475
+    },
+    {
+      "stage": 4,
+      "name": "test_a_small_quarter_with_revisions_adds_up",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 9.573970683995867
+    },
+    {
+      "stage": 4,
+      "name": "test_a_withdrawal_closes_its_exposures",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.015876737015787512
+    },
+    {
+      "stage": 4,
+      "name": "test_an_accepted_exposure_weighs_nothing",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.012750284018693492
+    },
+    {
+      "stage": 4,
+      "name": "test_an_amendment_changes_what_an_advisory_covers",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.018342498020501807
+    },
+    {
+      "stage": 4,
+      "name": "test_an_exploit_flag_can_say_since_when",
+      "variant": {},
+      "status": "PASS",
+      "seconds": 0.012048921023961157
+    }
+  ],
+  "requests": 1656,
+  "max_request_seconds": 0.05923131600138731
+}

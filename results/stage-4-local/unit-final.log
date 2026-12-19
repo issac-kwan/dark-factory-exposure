@@ -1,0 +1,42 @@
+test_indexed_eligibility_matches_exposure_fold (test_import_replay.ReplayTests.test_indexed_eligibility_matches_exposure_fold) ... ok
+test_resigned_plan_corruption_rejected_atomically (test_import_replay.ReplayTests.test_resigned_plan_corruption_rejected_atomically) ... ok
+test_randomized_interval_sweep_matches_exhaustive_oracle (test_planner.PlannerOracleTests.test_randomized_interval_sweep_matches_exhaustive_oracle) ... ok
+test_zero_and_negative_benefit_still_fill_available_slot (test_planner.PlannerOracleTests.test_zero_and_negative_benefit_still_fill_available_slot) ... ok
+test_concurrent_duplicate_and_distinct_writes (test_service.ServiceTests.test_concurrent_duplicate_and_distinct_writes) ... ok
+test_exposure_lifecycle_deadlines_and_exact_risk (test_service.ServiceTests.test_exposure_lifecycle_deadlines_and_exact_risk) ... ok
+test_import_rejects_fabricated_plan_and_underfill (test_service.ServiceTests.test_import_rejects_fabricated_plan_and_underfill) ... ok
+test_large_integer_day_and_pagination (test_service.ServiceTests.test_large_integer_day_and_pagination) ... ok
+test_plan_invariants_and_no_scan_mutation (test_service.ServiceTests.test_plan_invariants_and_no_scan_mutation) ... ok
+test_retry_refusal_rotation_and_restart (test_service.ServiceTests.test_retry_refusal_rotation_and_restart) ... ok
+test_summary_cache_invalidates_on_same_day_and_day_advancement (test_service.ServiceTests.test_summary_cache_invalidates_on_same_day_and_day_advancement) ... ok
+test_transfer_is_atomic_and_preserves_responses (test_service.ServiceTests.test_transfer_is_atomic_and_preserves_responses) ... ok
+test_unknown_path_id_refusal_is_still_a_completed_response (test_service.ServiceTests.test_unknown_path_id_refusal_is_still_a_completed_response) ... ok
+test_validation_precedence_and_access_control (test_service.ServiceTests.test_validation_precedence_and_access_control) ... ok
+test_actual_stage1_export_keeps_original_completed_responses (test_stage2.Stage2Tests.test_actual_stage1_export_keeps_original_completed_responses) ... ok
+test_ecosystem_identity_equivalent_spelling_and_text (test_stage2.Stage2Tests.test_ecosystem_identity_equivalent_spelling_and_text) ... ok
+test_randomized_shared_plan_legality_and_no_underfill (test_stage2.Stage2Tests.test_randomized_shared_plan_legality_and_no_underfill) ... ok
+test_shared_slots_yank_and_freeze_boundaries (test_stage2.Stage2Tests.test_shared_slots_yank_and_freeze_boundaries) ... ok
+test_cycles_and_missing_dependencies (test_stage3.Stage3Tests.test_cycles_and_missing_dependencies) ... ok
+test_history_same_day_continuity_reopen_and_flags (test_stage3.Stage3Tests.test_history_same_day_continuity_reopen_and_flags) ... ok
+test_simultaneous_bundle_incoming_requirements (test_stage3.Stage3Tests.test_simultaneous_bundle_incoming_requirements) ... ok
+test_small_bundle_oracle (test_stage3.Stage3Tests.test_small_bundle_oracle) ... ok
+test_acceptance_overlap_expiry_reopening_and_plans_never_install (test_stage4.Stage4Tests.test_acceptance_overlap_expiry_reopening_and_plans_never_install) ... ok
+test_accepted_dependency_can_upgrade_to_fix_unaccepted_client (test_stage4.Stage4Tests.test_accepted_dependency_can_upgrade_to_fix_unaccepted_client) ... ok
+test_acknowledged_stage4_write_survives_process_kill (test_stage4.Stage4Tests.test_acknowledged_stage4_write_survives_process_kill) ... ok
+test_amend_withdraw_deadline_and_same_day_reopening (test_stage4.Stage4Tests.test_amend_withdraw_deadline_and_same_day_reopening) ... ok
+test_before_publication_and_invalid_day_types (test_stage4.Stage4Tests.test_before_publication_and_invalid_day_types) ... ok
+test_genuine_stage3_transfer_preserves_responses_and_history (test_stage4.Stage4Tests.test_genuine_stage3_transfer_preserves_responses_and_history) ... ok
+test_late_exploit_uses_effective_since_and_knowledge (test_stage4.Stage4Tests.test_late_exploit_uses_effective_since_and_knowledge) ... ok
+test_late_scan_changes_opening_and_preserves_equal_day_order (test_stage4.Stage4Tests.test_late_scan_changes_opening_and_preserves_equal_day_order) ... ok
+test_late_scans_and_first_greater_day_knowledge_prefix (test_stage4.Stage4Tests.test_late_scans_and_first_greater_day_knowledge_prefix) ... ok
+test_semantically_changed_acceptance_import_rolls_back (test_stage4.Stage4Tests.test_semantically_changed_acceptance_import_rolls_back) ... ok
+test_stage1_takeover_retains_opened_day_and_original_deadline (test_stage4.Stage4Tests.test_stage1_takeover_retains_opened_day_and_original_deadline) ... ok
+test_transfer_restart_and_fifty_concurrent_retries (test_stage4.Stage4Tests.test_transfer_restart_and_fifty_concurrent_retries) ... ok
+test_validation_acl_and_failed_mutations_are_atomic (test_stage4.Stage4Tests.test_validation_acl_and_failed_mutations_are_atomic) ... ok
+test_invalid_text (test_versions.VersionTests.test_invalid_text) ... ok
+test_orders_and_semantic_identity (test_versions.VersionTests.test_orders_and_semantic_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 21.979s
+
+OK

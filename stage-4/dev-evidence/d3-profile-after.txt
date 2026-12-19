@@ -1,0 +1,23 @@
+         41717 function calls (41417 primitive calls) in 0.055 seconds
+
+   Ordered by: cumulative time
+   List reduced from 27 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.005    0.005    0.055    0.055 domain.py:236(validate_saved_plan)
+        1    0.023    0.023    0.041    0.041 domain.py:161(eligible)
+     8700    0.011    0.000    0.013    0.000 {built-in method builtins.sorted}
+     9900    0.004    0.000    0.004    0.000 {method 'get' of 'dict' objects}
+ 1200/900    0.001    0.000    0.002    0.000 {built-in method builtins.any}
+      600    0.001    0.000    0.002    0.000 domain.py:158(frozen)
+     8700    0.002    0.000    0.002    0.000 domain.py:172(<genexpr>)
+      300    0.001    0.000    0.002    0.000 domain.py:256(<genexpr>)
+      300    0.000    0.000    0.001    0.000 domain.py:20(package_key)
+      301    0.001    0.000    0.001    0.000 legacy_domain.py:37(fields)
+      600    0.001    0.000    0.001    0.000 legacy_domain.py:46(pattern)
+      300    0.000    0.000    0.001    0.000 domain.py:73(contains)
+     1200    0.001    0.000    0.001    0.000 versions.py:65(__hash__)
+      600    0.001    0.000    0.001    0.000 domain.py:25(version)
+      600    0.001    0.000    0.001    0.000 {method 'add' of 'set' objects}
+
+
