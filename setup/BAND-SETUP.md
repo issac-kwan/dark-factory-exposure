@@ -2,17 +2,30 @@
 
 Configured 16 December 2026 through Band Desktop's official `band` CLI, version 0.6.3.
 
-| Role | BAND handle | Runtime | Model for future sessions | Effort |
-|---|---|---|---|---|
-| Coordinator | `ikwancode/factory-coordinator` | Codex app-server | `gpt-6.1-sol` | high |
-| Implementer | `ikwancode/factory-implementer` | Codex app-server | `gpt-6.1-sol` | high |
-| Reviewer | `ikwancode/factory-reviewer` | Codex app-server | `gpt-6.1-sol` | high |
+| Role | BAND handle | Runtime | Model for future sessions | Effort | Provider |
+|---|---|---|---|---|---|
+| Coordinator | `ikwancode/factory-coordinator` | OpenCode | `qwen/qwen3-coder-30b-a3b-instruct` | high | OpenRouter |
+| Implementer | `ikwancode/factory-implementer` | OpenCode | `deepseek/deepseek-v4.1-flash` | high | OpenRouter |
+| Reviewer | `ikwancode/factory-reviewer` | OpenCode | `openai/gpt-6.1-sol` | high | OpenRouter |
 
 Each is a distinct BAND identity. The copied owner instructions match the generic
 files in `mandates/`. Optional BAND library skills are disabled for future starts.
-The seats inherit the existing Codex authentication; no credentials are stored here.
-The live Codex model catalog advertised the selected model as its default. Actual
-inference usage must still be measured and recorded after the run.
+Seats run the OpenCode harness pointed at OpenRouter models. The OpenRouter API key
+is read from the `OPENROUTER_API_KEY` environment variable only; no credential is
+stored in the repository or in Git history, because `harness check` scans every
+committed file (including a room export) for credential shapes.
+
+Routing is cost-first: the coordinator consults the in-band factory router
+(`./scripts/factory.sh route`) and assigns routine work to the cheapest seat that
+fits (the lightweight implementer), escalating to the heavier reviewer only on
+evidence. Telemetry and scoring are recorded by the `factory/` tooling
+(`./scripts/factory.sh telemetry`, `score`); because OpenCode session logs are not
+read by `harness usage`, those numbers are reported in `FACTORY.md`.
+
+The model ids and per-token prices above are the defaults in `factory/tiers.json`
+and must be replaced with the exact ids and prices OpenRouter publishes for the
+account before a paid run. Actual inference usage must still be measured and
+recorded after the run.
 
 The unscored room is named **Dark Factory — Toy Rehearsal**. All three agents and the
 human owner are members. The coordinator sent readiness checks and both teammates

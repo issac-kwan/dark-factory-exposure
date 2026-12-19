@@ -10,3 +10,5 @@ node_modules/
 starfield-buildathon-2026/
 .cache/
 band-work/
+runs/
+.factory/
