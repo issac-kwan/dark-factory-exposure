@@ -86,6 +86,8 @@ class OpenRouterClient:
         self.config = config
         self.dry_run = dry_run or not self.api_key
         self.telemetry = telemetry
+        self._spend = 0.0
+        self.budget_cap = getattr(config, "budget_cap_usd", None)
 
     def complete(
         self,
@@ -128,6 +130,15 @@ class OpenRouterClient:
             failure_mode=failure_mode,
         )
 
+        if self.budget_cap is not None and self._spend >= self.budget_cap:
+            envelope.status = "budget_exceeded"
+            envelope.failure_mode = "budget"
+            envelope.error = f"budget cap reached (${self._spend:.2f} >= ${self.budget_cap:.2f})"
+            envelope.latency_ms = (time.time() - started) * 1000.0
+            if self.telemetry is not None:
+                self.telemetry.record(envelope)
+            return envelope
+
         try:
             if self.dry_run:
                 self._dry_run_fill(envelope, messages)
@@ -160,6 +171,7 @@ class OpenRouterClient:
             envelope.cost_usd = self.config.cost_of(
                 envelope.model, envelope.tokens_in, envelope.tokens_out
             )
+        self._spend += envelope.cost_usd
         if self.telemetry is not None:
             self.telemetry.record(envelope)
         return envelope
